@@ -17,7 +17,11 @@ public class MenuView : BaseMono
         _volume = gameObject.GetChildComponent<Slider>("Volume");
         _volume.maxValue = 1;
         _volume.minValue = 0;
-        _startBtn.onClick.AddListener(() => { _gameManager.UIRoot.OpenView(nameof(MainView)); });
+        _startBtn.onClick.AddListener(() =>
+        {
+            _gameManager.UIRoot.OpenView(nameof(MainView));
+            TriggerEvent(EventKey.GameStart);
+        });
         _quitBtn.onClick.AddListener(() =>
         {
 #if UNITY_EDITOR
