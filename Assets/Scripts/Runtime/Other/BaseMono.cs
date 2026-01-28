@@ -4,6 +4,7 @@ using UnityEngine;
 public class BaseMono : MonoBehaviour
 {
     protected GameSetting _gameSetting;
+    protected GameManager _gameManager;
 
     protected virtual void InitEvent()
     {
@@ -20,7 +21,8 @@ public class BaseMono : MonoBehaviour
     protected virtual void Awake()
     {
         _gameSetting = GameSettings.GameSetting;
-        
+        _gameManager = GameManager.Instance;
+
         InitComponent();
         InitEvent();
         OnInit();
