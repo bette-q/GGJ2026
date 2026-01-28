@@ -1,5 +1,305 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-8004167568716873500
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/LoopLayers/LoopCount
+  m_EditorClassIdentifier: 
+  Name: LoopCount
+  StudioPath: 
+  Min: 0
+  Max: 3
+  Default: 0
+  ID:
+    data1: 2493216648
+    data2: 2109006596
+  Type: 2
+  IsGlobal: 0
+  Labels:
+  - L1
+  - L1 + L2
+  - L1 + L2 + L3
+  - L1 + L2 + L3 + L4
+  Exists: 1
+--- !u!114 &-6218622813776080025
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/PlayerEngine/EnginePitch
+  m_EditorClassIdentifier: 
+  Name: EnginePitch
+  StudioPath: 
+  Min: 0
+  Max: 18
+  Default: 0
+  ID:
+    data1: 792645949
+    data2: 3561873819
+  Type: 0
+  IsGlobal: 0
+  Labels: []
+  Exists: 1
+--- !u!114 &-5616133524931751806
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Master.bank
+  m_EditorClassIdentifier: 
+  Path: ../Muxi Zhou SpaceBlast Midterm/Muxi Zhou SpaceBlast Midterm/SpaceBlaster-FMOD-371-Template/Build/Desktop/Master.bank
+  Name: Master
+  StudioPath: bank:/Master
+  lastModified: 638962364920000000
+  FileSizes:
+  - Name: Desktop
+    Value: 1036
+  Exists: 1
+--- !u!114 &-5025298622631391898
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/MX/MX_Stinger2
+  m_EditorClassIdentifier: 
+  Path: event:/MX/MX_Stinger2
+  Guid:
+    Data1: -31183698
+    Data2: 1257563183
+    Data3: -985834084
+    Data4: -2002220383
+  Banks:
+  - {fileID: -4103165469346596286}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-4444070074756737420
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/PlayerMovement/EnginePitch
+  m_EditorClassIdentifier: 
+  Name: EnginePitch
+  StudioPath: 
+  Min: 0
+  Max: 18
+  Default: 0
+  ID:
+    data1: 792645949
+    data2: 3561873819
+  Type: 0
+  IsGlobal: 0
+  Labels: []
+  Exists: 1
+--- !u!114 &-4103165469346596286
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/MX.bank
+  m_EditorClassIdentifier: 
+  Path: ../Muxi Zhou SpaceBlast Midterm/Muxi Zhou SpaceBlast Midterm/SpaceBlaster-FMOD-371-Template/Build/Desktop/MX.bank
+  Name: MX
+  StudioPath: bank:/MX
+  lastModified: 638962364920000000
+  FileSizes:
+  - Name: Desktop
+    Value: 2875424
+  Exists: 1
+--- !u!114 &-3861810332373092167
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Master.strings.bank
+  m_EditorClassIdentifier: 
+  Path: ../Muxi Zhou SpaceBlast Midterm/Muxi Zhou SpaceBlast Midterm/SpaceBlaster-FMOD-371-Template/Build/Desktop/Master.strings.bank
+  Name: Master.strings
+  StudioPath: bank:/Master.strings
+  lastModified: 638962364920000000
+  FileSizes:
+  - Name: Desktop
+    Value: 1578
+  Exists: 1
+--- !u!114 &-3527905646506474535
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/PlayerWeapon
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/PlayerWeapon
+  Guid:
+    Data1: 1632837708
+    Data2: 1218316041
+    Data3: 1476062908
+    Data4: 1224269688
+  Banks:
+  - {fileID: 5062182319915609825}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-2270133888715204682
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/PlayerEngine
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/PlayerEngine
+  Guid:
+    Data1: 2097370846
+    Data2: 1210341718
+    Data3: 1740523163
+    Data4: -1990961564
+  Banks:
+  - {fileID: 5062182319915609825}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters:
+  - {fileID: -6218622813776080025}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 30600
+--- !u!114 &-2261616497026842094
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/PlayerMovement
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/PlayerMovement
+  Guid:
+    Data1: 177848252
+    Data2: 1118335476
+    Data3: 2049386119
+    Data4: -1967880395
+  Banks:
+  - {fileID: 5062182319915609825}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 0
+  Parameters:
+  - {fileID: -4444070074756737420}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 8276
+--- !u!114 &-547993801972573282
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/EnemyExplosion
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/EnemyExplosion
+  Guid:
+    Data1: -326612247
+    Data2: 1316777135
+    Data3: -255612519
+    Data4: -1833230931
+  Banks:
+  - {fileID: 5062182319915609825}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-326990986403996947
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/EnemyWeapons
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/EnemyWeapons
+  Guid:
+    Data1: 304552371
+    Data2: 1322384724
+    Data3: 83352495
+    Data4: 1840774440
+  Banks:
+  - {fileID: 5062182319915609825}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12,10 +312,267 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d32cf7c32a3ed8347bac48ef5ed56d82, type: 3}
   m_Name: FMODStudioCache
   m_EditorClassIdentifier: 
-  EditorBanks: []
-  EditorEvents: []
+  EditorBanks:
+  - {fileID: -3861810332373092167}
+  - {fileID: -5616133524931751806}
+  - {fileID: -4103165469346596286}
+  - {fileID: 5062182319915609825}
+  EditorEvents:
+  - {fileID: 437646202487051757}
+  - {fileID: 1262636762169604597}
+  - {fileID: -5025298622631391898}
+  - {fileID: 7407358307590304638}
+  - {fileID: 8411053437674845671}
+  - {fileID: 6793425673434436993}
+  - {fileID: 5903784164481938579}
+  - {fileID: -3527905646506474535}
+  - {fileID: -326990986403996947}
+  - {fileID: -2261616497026842094}
+  - {fileID: 6999390455930901167}
+  - {fileID: 5530607366532293319}
+  - {fileID: -2270133888715204682}
+  - {fileID: -547993801972573282}
   EditorParameters: []
-  MasterBanks: []
-  StringsBanks: []
-  cacheTime: 0
+  MasterBanks:
+  - {fileID: -5616133524931751806}
+  StringsBanks:
+  - {fileID: -3861810332373092167}
+  cacheTime: 638962364920000000
   cacheVersion: 131635
+--- !u!114 &437646202487051757
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/MX/MX_GameOver
+  m_EditorClassIdentifier: 
+  Path: event:/MX/MX_GameOver
+  Guid:
+    Data1: 733012818
+    Data2: 1333310240
+    Data3: -279208551
+    Data4: 663691251
+  Banks:
+  - {fileID: -4103165469346596286}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &1262636762169604597
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/MX/MX_Stinger1
+  m_EditorClassIdentifier: 
+  Path: event:/MX/MX_Stinger1
+  Guid:
+    Data1: 2117046934
+    Data2: 1316216539
+    Data3: 414081210
+    Data4: -1612348831
+  Banks:
+  - {fileID: -4103165469346596286}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &5062182319915609825
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/SFX.bank
+  m_EditorClassIdentifier: 
+  Path: ../Muxi Zhou SpaceBlast Midterm/Muxi Zhou SpaceBlast Midterm/SpaceBlaster-FMOD-371-Template/Build/Desktop/SFX.bank
+  Name: SFX
+  StudioPath: bank:/SFX
+  lastModified: 638962364920000000
+  FileSizes:
+  - Name: Desktop
+    Value: 360160
+  Exists: 1
+--- !u!114 &5530607366532293319
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/AsteroidExplosion
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/AsteroidExplosion
+  Guid:
+    Data1: -567125817
+    Data2: 1175805488
+    Data3: 158933128
+    Data4: -680227003
+  Banks:
+  - {fileID: 5062182319915609825}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &5903784164481938579
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/PlayerMvmt_OneShot
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/PlayerMvmt_OneShot
+  Guid:
+    Data1: -1840121335
+    Data2: 1259386897
+    Data3: -1580250952
+    Data4: 1738553086
+  Banks:
+  - {fileID: 5062182319915609825}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &6793425673434436993
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/MX/MX_Stinger3
+  m_EditorClassIdentifier: 
+  Path: event:/MX/MX_Stinger3
+  Guid:
+    Data1: 1843360500
+    Data2: 1175576240
+    Data3: -1009258574
+    Data4: -586392349
+  Banks:
+  - {fileID: -4103165469346596286}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &6999390455930901167
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/PlayerExplosion
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/PlayerExplosion
+  Guid:
+    Data1: 1337150918
+    Data2: 1302878853
+    Data3: 1830506670
+    Data4: 1297799532
+  Banks:
+  - {fileID: 5062182319915609825}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &7407358307590304638
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/MX/MX_Stinger4
+  m_EditorClassIdentifier: 
+  Path: event:/MX/MX_Stinger4
+  Guid:
+    Data1: 2040639410
+    Data2: 1270464021
+    Data3: -44987201
+    Data4: 1140179142
+  Banks:
+  - {fileID: -4103165469346596286}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &8411053437674845671
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/MX/LoopLayers
+  m_EditorClassIdentifier: 
+  Path: event:/MX/LoopLayers
+  Guid:
+    Data1: 112567767
+    Data2: 1235815401
+    Data3: -1650523223
+    Data4: -703855884
+  Banks:
+  - {fileID: -4103165469346596286}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters:
+  - {fileID: -8004167568716873500}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 75000
