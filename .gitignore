@@ -101,3 +101,7 @@ InitTestScene*.unity*
 .idea/.idea.GGJ2026/.idea/indexLayout.xml
 .idea/.idea.GGJ2026/.idea/vcs.xml
 .idea/.idea.GGJ2026/.idea
+
+# GreenFish Files
+.codex/
+DesignDoc/
