@@ -10,6 +10,8 @@ public class GameSetting : ScriptableObject
     [Header("Movement")] public float moveSpeed = 5f;
 
     [Header("Volume")] public float volume = 0.5f;
+
+    [Header("Game")] public int roundDuration = 120;
 }
 
 
