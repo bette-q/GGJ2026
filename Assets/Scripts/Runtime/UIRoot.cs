@@ -16,6 +16,12 @@ public class UIRoot : BaseMono
         _mainView=  gameObject.GetChildGameObject("UIMainView");
     }
 
+    protected override void OnInit()
+    {
+        _mainView.SetActive(false);
+        _menuView.SetActive(true);
+    }
+
     public void OpenMainView()
     {
         _mainView.SetActive(true);

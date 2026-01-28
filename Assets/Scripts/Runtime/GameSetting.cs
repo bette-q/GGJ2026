@@ -8,12 +8,15 @@ public class GameSetting : ScriptableObject
     [Header("Energy")] public float maxEnergy = 100f;
 
     [Header("Movement")] public float moveSpeed = 5f;
+
+    [Header("Volume")] public float volume = 0.5f;
 }
 
 
 public static class GameSettings
 {
     private static GameSetting _gameSetting;
+
     public static GameSetting GameSetting =>
         _gameSetting ??= Resources.Load<GameSetting>("Setting");
 }
