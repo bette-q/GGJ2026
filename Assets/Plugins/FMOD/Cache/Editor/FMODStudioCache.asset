@@ -67,7 +67,7 @@ MonoBehaviour:
   Path: ../Muxi Zhou SpaceBlast Midterm/Muxi Zhou SpaceBlast Midterm/SpaceBlaster-FMOD-371-Template/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 638962364920000000
+  lastModified: 639053155342699545
   FileSizes:
   - Name: Desktop
     Value: 1036
@@ -138,10 +138,10 @@ MonoBehaviour:
   Path: ../Muxi Zhou SpaceBlast Midterm/Muxi Zhou SpaceBlast Midterm/SpaceBlaster-FMOD-371-Template/Build/Desktop/MX.bank
   Name: MX
   StudioPath: bank:/MX
-  lastModified: 638962364920000000
+  lastModified: 639053155343338415
   FileSizes:
   - Name: Desktop
-    Value: 2875424
+    Value: 2876640
   Exists: 1
 --- !u!114 &-3861810332373092167
 MonoBehaviour:
@@ -158,7 +158,7 @@ MonoBehaviour:
   Path: ../Muxi Zhou SpaceBlast Midterm/Muxi Zhou SpaceBlast Midterm/SpaceBlaster-FMOD-371-Template/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 638962364920000000
+  lastModified: 639053155342719627
   FileSizes:
   - Name: Desktop
     Value: 1578
@@ -337,7 +337,7 @@ MonoBehaviour:
   - {fileID: -5616133524931751806}
   StringsBanks:
   - {fileID: -3861810332373092167}
-  cacheTime: 638962364920000000
+  cacheTime: 639053155343951975
   cacheVersion: 131635
 --- !u!114 &437646202487051757
 MonoBehaviour:
@@ -408,10 +408,10 @@ MonoBehaviour:
   Path: ../Muxi Zhou SpaceBlast Midterm/Muxi Zhou SpaceBlast Midterm/SpaceBlaster-FMOD-371-Template/Build/Desktop/SFX.bank
   Name: SFX
   StudioPath: bank:/SFX
-  lastModified: 638962364920000000
+  lastModified: 639053155343951975
   FileSizes:
   - Name: Desktop
-    Value: 360160
+    Value: 360192
   Exists: 1
 --- !u!114 &5530607366532293319
 MonoBehaviour:

@@ -1,0 +1,42 @@
+using UnityEngine;
+
+public sealed class FmodMarkerListener : MonoBehaviour
+{
+    [SerializeField] private Renderer targetRenderer;
+    [SerializeField] private string beatMarkerName = "beats";
+
+    [SerializeField] private Material[] beatMaterials = new Material[3];
+    //[SerializeField] private GameObject NPC;
+
+    private void OnEnable()
+    {
+        FMODManager.MarkerHit += OnMarkerHit;
+    }
+
+    private void OnDisable()
+    {
+        FMODManager.MarkerHit -= OnMarkerHit;
+    }
+
+    private void OnMarkerHit(string markerName, int positionMs)
+    {
+        if (markerName == beatMarkerName)
+        {
+            if (targetRenderer == null || beatMaterials == null || beatMaterials.Length == 0)
+            {
+                Debug.LogWarning("Beat received but materials or renderer are not assigned.");
+                return;
+            }
+
+            //下面改成面具切换逻辑
+            //NPC.SwitchMask();
+            var index = Random.Range(0, beatMaterials.Length);
+            var material = beatMaterials[index];
+            if (material != null)
+            {
+                targetRenderer.sharedMaterial = material;
+                Debug.Log("color: " + material.name);
+            }
+        }
+    }
+}
