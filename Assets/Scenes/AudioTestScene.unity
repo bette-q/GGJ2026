@@ -237,7 +237,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 84970770}
-  - component: {fileID: 84970769}
+  - component: {fileID: 84970771}
   m_Layer: 0
   m_Name: RhythmJudge
   m_TagString: Untagged
@@ -245,7 +245,22 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &84970769
+--- !u!4 &84970770
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 84970768}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 6.77349, y: 8.950241, z: -20.022432}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &84970771
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -254,21 +269,48 @@ MonoBehaviour:
   m_GameObject: {fileID: 84970768}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5023c03cc6b65134ea50278e84aa9626, type: 3}
+  m_Script: {fileID: 11500000, guid: a996b46ddf8c9014686a7cb24bdd4db2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  conductor: {fileID: 1687850410}
-  bpm: 160
-  perfectWindowMs: 80
-  goodWindowMs: 160
-  judgeKey: 32
---- !u!4 &84970770
+  maskKey0: 103
+  maskKey1: 104
+  maskKey2: 106
+--- !u!1 &230142938
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 230142940}
+  - component: {fileID: 230142939}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &230142939
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 230142938}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5f458bd74c5631449c83c1f9221fc3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!4 &230142940
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 84970768}
+  m_GameObject: {fileID: 230142938}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 6.77349, y: 8.950241, z: -20.022432}
@@ -488,7 +530,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 816175515}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5a662613c1d49c44dbc6b246314cf294, type: 3}
+  m_Script: {fileID: 11500000, guid: 5c0ced9c6c388134d937ddad14b81c60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   targetRenderer: {fileID: 816175517}
@@ -636,7 +678,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1687850407}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d576d9a125c3bb04b9d50523ee4a1b22, type: 3}
+  m_Script: {fileID: 11500000, guid: 4e4c82df3ff68c744aa303ae27ee383f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   eventPath: event:/MX/LoopLayers
@@ -650,3 +692,4 @@ SceneRoots:
   - {fileID: 1687850409}
   - {fileID: 264352760}
   - {fileID: 84970770}
+  - {fileID: 230142940}

@@ -1,12 +1,17 @@
 using UnityEngine;
 
-public sealed class FmodMarkerListener : MonoBehaviour
+public sealed class NPCEventListener : MonoBehaviour
 {
     [SerializeField] private Renderer targetRenderer;
     [SerializeField] private string beatMarkerName = "beats";
 
     [SerializeField] private Material[] beatMaterials = new Material[3];
     //[SerializeField] private GameObject NPC;
+
+    private void Awake()
+    {
+        targetRenderer = GetComponent<Renderer>();
+    }
 
     private void OnEnable()
     {
@@ -35,8 +40,10 @@ public sealed class FmodMarkerListener : MonoBehaviour
             if (material != null)
             {
                 targetRenderer.sharedMaterial = material;
-                Debug.Log("color: " + material.name);
+                Debug.Log("index: " + index);
             }
+
+            GameManager.Instance.SetCurrentNpcMaskIndex(index);
         }
     }
 }
