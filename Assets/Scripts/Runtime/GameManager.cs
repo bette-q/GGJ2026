@@ -12,9 +12,15 @@ public class GameManager : MonoBehaviour
     private static GameManager _instance;
     private static NPCManager _npcManager;
     public int CurrentNpcMaskIndex { get; private set; } = -1;
+    public float GameStartTime { get; private set; }
 
     public void SetCurrentNpcMaskIndex(int maskIndex)
     {
         CurrentNpcMaskIndex = maskIndex;
+    }
+
+    public void SetGameStartTime()
+    {
+        GameStartTime = Time.time;
     }
 }

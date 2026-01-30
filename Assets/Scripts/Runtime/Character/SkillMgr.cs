@@ -37,7 +37,7 @@ public class SkillMgr : BaseMono
         _energy = _gameSetting.maxEnergy;
     }
 
-    private NPC GetNearestNpc()
+    private (NPC, float) GetNearestNpc()
     {
         var maxDistance = _gameSetting.p1PrimaryDistance;
         NPC res = null;
@@ -57,15 +57,52 @@ public class SkillMgr : BaseMono
             }
         }
 
-        return res;
+        return (res, minDistance);
     }
 
     public void OnP1PrimarySkill()
     {
         if (_energy < _gameSetting.maxEnergy) return;
-        var npc = GetNearestNpc();
-        if (npc is null) return;
+
+        var playerPos = _player.transform.position;
+        var player2Distance = Vector3.Distance(playerPos, _npcManager.Player2.transform.position);
+        var (nearestNpc, npcDistance) = GetNearestNpc();
+
+        if (player2Distance <= _gameSetting.p1PrimaryDistance &&
+            (nearestNpc == null || player2Distance < npcDistance))
+        {
+            Debug.Log("抓到玩家2,游戏结束");
+            //自动释放换位
+        }
+        else if (nearestNpc != null)
+        {
+            nearestNpc.SetScapegoat(false);
+        }
+        else
+        {
+            Debug.Log("抓到空气");
+        }
+
         _energy = 0;
-        npc.transform.localScale = Vector3.one * 2f;
+    }
+
+    public void OnP1SecondarySkill()
+    {
+        //todo CD
+        var maskName = "随机面具名字";
+        TriggerEvent(EventKey.MaskMatchType, maskName);
+    }
+
+    public void OnP2PrimarySkill()
+    {
+        //todo CD
+        if (_npcManager.Scapegoats.Count == 0) return;
+        var npc = _npcManager.Scapegoats[0];
+        (_player.transform.position, npc.transform.position) = (npc.transform.position, _player.transform.position);
+        npc.ResetMovement();
+    }
+
+    public void OnP2SecondarySkill()
+    {
     }
 }

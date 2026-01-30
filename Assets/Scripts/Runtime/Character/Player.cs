@@ -82,11 +82,18 @@ public class Player : BaseMono
         {
             _skillMgr.OnP1PrimarySkill();
         }
+        else
+        {
+            _skillMgr.OnP2PrimarySkill();
+        }
     }
 
     private void OnSkillSecondary(InputAction.CallbackContext context)
     {
-        Debug.Log($"Player{(_isPlayer1 ? "1" : "2")} - SkillSecondary 按下");
+        if (!_isPlayer1)
+        {
+            _skillMgr.OnP1SecondarySkill();
+        }
     }
 
     protected override void OnDestroy()

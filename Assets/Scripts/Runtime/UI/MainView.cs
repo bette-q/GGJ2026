@@ -26,6 +26,7 @@ public class MainView : BaseMono
 
     private void OnGameStart(object obj)
     {
+        _gameManager.SetGameStartTime();
         _countDownTime = _gameSetting.roundDuration;
         _timerManager.StopTimer(CountDownTimer);
         TimerManager.Instance.CreateTimer(CountDownTimer, 1, (dt) =>

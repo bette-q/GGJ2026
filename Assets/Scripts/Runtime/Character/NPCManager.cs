@@ -7,12 +7,18 @@ public class NPCManager : BaseMono
     private Bounds _bounds;
     private Transform _npcRoot;
     private List<NPC> _npcPool = new();
+    private List<NPC> _scapegoats = new();
     private Transform _moveRange;
 
     private Player _player1;
     private Player _player2;
 
     public List<NPC> NpcPool => _npcPool;
+    public Player Player2 => _player2;
+    public Player Player1 => _player1;
+
+    public List<NPC> Scapegoats => _scapegoats;
+
 
     protected override void InitComponent()
     {
@@ -64,6 +70,15 @@ public class NPCManager : BaseMono
             }
 
             npc.transform.position = GetRandomPosition();
+        }
+
+        _scapegoats.Clear();
+        for (var i = 0; i < _gameSetting.p2ScapegoatCount; i++)
+        {
+            var npc = _npcPool[i];
+            npc.SetScapegoat(true);
+            _scapegoats.Add(npc);
+            npc.GetComponent<SpriteRenderer>().color = Color.red;
         }
 
         var playerPrefab = Resources.Load<GameObject>("Player");

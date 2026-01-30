@@ -7,12 +7,22 @@ public class NPC : BaseMono
     private Vector3 _targetPos;
     private float _waitTime;
     private bool _isMoving = false;
+    private bool _isScapegoat;
+
+    public bool IsScapegoat => _isScapegoat;
 
     public void SetData(Bounds bounds)
     {
         _bounds = bounds;
+        _isScapegoat = false;
         StartCoroutine(RandomMove());
     }
+
+    public void SetScapegoat(bool isScapegoat)
+    {
+        _isScapegoat = isScapegoat;
+    }
+    
 
     protected override void InitEvent()
     {
@@ -22,6 +32,7 @@ public class NPC : BaseMono
     private void OnSwitchMask(object obj)
     {
         var maskName = obj as string;
+        if (_isScapegoat) return;
         Debug.Log($"NPC切换了面具{maskName}");
     }
 
@@ -52,5 +63,12 @@ public class NPC : BaseMono
         {
             _isMoving = false;
         }
+    }
+
+    public void ResetMovement()
+    {
+        _isMoving = false;
+        StopCoroutine(RandomMove());
+        StartCoroutine(RandomMove());
     }
 }
