@@ -6,6 +6,7 @@ public class BaseMono : MonoBehaviour
     protected GameSetting _gameSetting;
     protected GameManager _gameManager;
     protected TimerManager _timerManager;
+    protected NPCManager _npcManager;
 
     protected virtual void InitEvent()
     {
@@ -23,7 +24,8 @@ public class BaseMono : MonoBehaviour
     {
         _gameSetting = GameSettings.GameSetting;
         _gameManager = GameManager.Instance;
-        _timerManager =TimerManager.Instance;
+        _timerManager = TimerManager.Instance;
+        _npcManager = GameManager.NpcManager;
 
         InitComponent();
         InitEvent();

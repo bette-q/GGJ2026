@@ -29,18 +29,22 @@ public sealed class BPMRhythmJudge : BaseMono
 
         if (!isMaskMatch)
         {
+            TriggerEvent(EventKey.MaskMatchType, MaskMatchType.Miss);
             Debug.Log($"MISS (mask mismatch, pressed {pressedMaskIndex})");
         }
         else if (diffMs <= _gameSetting.perfectWindowMs)
         {
+            TriggerEvent(EventKey.MaskMatchType, MaskMatchType.Perfect);
             Debug.Log($"PERFECT ({positionMs:0.0}ms)");
         }
         else if (diffMs <= _gameSetting.goodWindowMs)
         {
+            TriggerEvent(EventKey.MaskMatchType, MaskMatchType.Good);
             Debug.Log($"GOOD ({positionMs:0.0}ms)");
         }
         else
         {
+            TriggerEvent(EventKey.MaskMatchType, MaskMatchType.Miss);
             Debug.Log($"MISS ({positionMs:0.0}ms)");
         }
     }

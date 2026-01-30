@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public sealed class NPCEventListener : MonoBehaviour
+public sealed class NPCEventListener : BaseMono
 {
     [SerializeField] private Renderer targetRenderer;
     [SerializeField] private string beatMarkerName = "beats";
@@ -33,8 +33,8 @@ public sealed class NPCEventListener : MonoBehaviour
                 return;
             }
 
-            //下面改成面具切换逻辑
-            //NPC.SwitchMask();
+            TriggerEvent(EventKey.NpcSwitchMask,markerName);
+            
             var index = Random.Range(0, beatMaterials.Length);
             var material = beatMaterials[index];
             if (material != null)

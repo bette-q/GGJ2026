@@ -6,25 +6,51 @@ using UnityEngine.InputSystem;
 public class Player : BaseMono
 {
     public bool IsPlayer1 => _isPlayer1;
-
-    private int _energy;
-    private int _maxEnergy;
+    
     private bool _isPlayer1;
     private InputSystem_Actions _inputActions;
     private InputAction _moveAction;
-    
+    private SkillMgr _skillMgr;
+
     protected override void InitComponent()
     {
         _inputActions = new InputSystem_Actions();
+        _skillMgr = gameObject.AddComponent<SkillMgr>();
+        _skillMgr.SetData(this);
     }
 
     public void SetData(bool isPlayer1)
     {
         _isPlayer1 = isPlayer1;
-        _moveAction = isPlayer1 ? _inputActions.P1.Move : _inputActions.P2.Move;
+
+        if (isPlayer1)
+        {
+            _moveAction = _inputActions.P1.Move;
+
+            _inputActions.P1.MaskSwitch1.performed += OnMaskSwitch1;
+            _inputActions.P1.MaskSwitch2.performed += OnMaskSwitch2;
+            _inputActions.P1.MaskSwitch3.performed += OnMaskSwitch3;
+            _inputActions.P1.SkillPrimary.performed += OnSkillPrimary;
+            _inputActions.P1.SkillSecondary.performed += OnSkillSecondary;
+        }
+        else
+        {
+            _moveAction = _inputActions.P2.Move;
+
+            _inputActions.P2.MaskSwitch1.performed += OnMaskSwitch1;
+            _inputActions.P2.MaskSwitch2.performed += OnMaskSwitch2;
+            _inputActions.P2.MaskSwitch3.performed += OnMaskSwitch3;
+            _inputActions.P2.SkillPrimary.performed += OnSkillPrimary;
+        }
+
         _inputActions.Enable();
     }
 
+    public void ResetData()
+    {
+        _skillMgr.ResetData();
+    }
+    
     private void Update()
     {
         if (_moveAction == null) return;
@@ -34,10 +60,58 @@ public class Player : BaseMono
             transform.position += new Vector3(input.x, input.y, 0) * (_gameSetting.moveSpeed * Time.deltaTime);
         }
     }
+    
+    private void OnMaskSwitch1(InputAction.CallbackContext context)
+    {
+        Debug.Log($"Player{(_isPlayer1 ? "1" : "2")} - MaskSwitch1 按下");
+    }
+
+    private void OnMaskSwitch2(InputAction.CallbackContext context)
+    {
+        Debug.Log($"Player{(_isPlayer1 ? "1" : "2")} - MaskSwitch2 按下");
+    }
+
+    private void OnMaskSwitch3(InputAction.CallbackContext context)
+    {
+        Debug.Log($"Player{(_isPlayer1 ? "1" : "2")} - MaskSwitch3 按下");
+    }
+
+    private void OnSkillPrimary(InputAction.CallbackContext context)
+    {
+        if (_isPlayer1)
+        {
+            _skillMgr.OnP1PrimarySkill();
+        }
+    }
+
+    private void OnSkillSecondary(InputAction.CallbackContext context)
+    {
+        Debug.Log($"Player{(_isPlayer1 ? "1" : "2")} - SkillSecondary 按下");
+    }
 
     protected override void OnDestroy()
     {
-        _inputActions?.Disable();
+        if (_inputActions != null)
+        {
+            if (_isPlayer1)
+            {
+                _inputActions.P1.MaskSwitch1.performed -= OnMaskSwitch1;
+                _inputActions.P1.MaskSwitch2.performed -= OnMaskSwitch2;
+                _inputActions.P1.MaskSwitch3.performed -= OnMaskSwitch3;
+                _inputActions.P1.SkillPrimary.performed -= OnSkillPrimary;
+                _inputActions.P1.SkillSecondary.performed -= OnSkillSecondary;
+            }
+            else
+            {
+                _inputActions.P2.MaskSwitch1.performed -= OnMaskSwitch1;
+                _inputActions.P2.MaskSwitch2.performed -= OnMaskSwitch2;
+                _inputActions.P2.MaskSwitch3.performed -= OnMaskSwitch3;
+                _inputActions.P2.SkillPrimary.performed -= OnSkillPrimary;
+            }
+
+            _inputActions.Disable();
+        }
+
         base.OnDestroy();
     }
 }

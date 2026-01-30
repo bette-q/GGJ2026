@@ -5,7 +5,7 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "GameSetting")]
 public class GameSetting : ScriptableObject
 {
-    [Header("Energy")] public float maxEnergy = 100f;
+    [Header("Energy")] public int maxEnergy = 100;
 
     [Header("Movement")] public float moveSpeed = 5f;
     public float npcMinWaitTime = 1f;
@@ -22,6 +22,11 @@ public class GameSetting : ScriptableObject
     [Header("Game")] public int roundDuration = 120;
     public int maxNpcCount = 30;
     public int minNpcCount = 25;
+
+    [Header("SKill")] public float p1SecondaryCd = 26f;
+    public float p1PrimaryDistance = 5f;
+    public float p2PrimaryCd = 35f;
+    public int p2AutoPrimaryTime = 40;
 }
 
 

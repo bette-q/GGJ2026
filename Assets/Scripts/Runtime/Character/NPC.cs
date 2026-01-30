@@ -14,6 +14,17 @@ public class NPC : BaseMono
         StartCoroutine(RandomMove());
     }
 
+    protected override void InitEvent()
+    {
+        AddEvent(EventKey.NpcSwitchMask, OnSwitchMask);
+    }
+
+    private void OnSwitchMask(object obj)
+    {
+        var maskName = obj as string;
+        Debug.Log($"NPC切换了面具{maskName}");
+    }
+
     IEnumerator RandomMove()
     {
         while (true)

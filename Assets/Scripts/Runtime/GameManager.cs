@@ -5,10 +5,12 @@ using UnityEngine;
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance => _instance ??= GameObject.Find("GameManager").GetComponent<GameManager>();
+    public static NPCManager NpcManager => _npcManager ??= GameObject.Find("GameManager").GetComponent<NPCManager>();
     public UIRoot UIRoot => _uiRoot ??= GameObject.Find("UIRoot").GetComponent<UIRoot>();
 
     private UIRoot _uiRoot;
     private static GameManager _instance;
+    private static NPCManager _npcManager;
     public int CurrentNpcMaskIndex { get; private set; } = -1;
 
     public void SetCurrentNpcMaskIndex(int maskIndex)

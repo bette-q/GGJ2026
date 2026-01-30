@@ -12,6 +12,8 @@ public class NPCManager : BaseMono
     private Player _player1;
     private Player _player2;
 
+    public List<NPC> NpcPool => _npcPool;
+
     protected override void InitComponent()
     {
         _npcRoot = new GameObject("NPCRoot").transform;
@@ -81,5 +83,7 @@ public class NPCManager : BaseMono
 
         _player1.transform.position = GetRandomPosition();
         _player2.transform.position = GetRandomPosition();
+        _player1.ResetData();
+        _player2.ResetData();
     }
 }
