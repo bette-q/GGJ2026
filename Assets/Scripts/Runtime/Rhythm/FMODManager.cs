@@ -7,7 +7,7 @@ using FMODUnity;
 
 public sealed class FMODManager : MonoBehaviour
 {
-    [SerializeField] private string eventPath = "event:/MX/LoopLayers";
+    [SerializeField] private string eventPath = "event:/MX/Music";
 
     public static event Action<string, int> MarkerHit;
     public static FMODManager Instance { get; private set; }

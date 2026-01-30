@@ -390,8 +390,8 @@ MonoBehaviour:
   switchSettingsMigration: 1
   HasSourceProject: 1
   HasPlatforms: 1
-  sourceProjectPath: ../Muxi Zhou SpaceBlast Midterm/Muxi Zhou SpaceBlast Midterm/SpaceBlaster-FMOD-371-Template/SpaceBlaster-FMOD-371-Template.fspro
-  sourceBankPath: ../Muxi Zhou SpaceBlast Midterm/Muxi Zhou SpaceBlast Midterm/SpaceBlaster-FMOD-371-Template/Build
+  sourceProjectPath: Assets/Plugins/Mask Fmod/Mask Fmod.fspro
+  sourceBankPath: Assets/Plugins/Mask Fmod/Build
   sourceBankPathUnformatted: 
   BankRefreshCooldown: 5
   ShowBankRefreshWindow: 1
@@ -414,9 +414,7 @@ MonoBehaviour:
   Plugins: []
   MasterBanks:
   - Master
-  Banks:
-  - MX
-  - SFX
+  Banks: []
   BanksToLoad: []
   LiveUpdatePort: 9264
   EnableMemoryTracking: 0
