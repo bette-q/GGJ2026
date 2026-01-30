@@ -7,6 +7,10 @@ public class SkillMgr : BaseMono
     private int _energy;
     private Player _player;
 
+    private float _p1PrimaryLastUseTime = float.MinValue;
+    private float _p1SecondaryLastUseTime = float.MinValue;
+    private float _p2PrimaryLastUseTime = float.MinValue;
+
     protected override void InitEvent()
     {
         AddEvent(EventKey.MaskMatchType, OnMaskMatch);
@@ -23,7 +27,7 @@ public class SkillMgr : BaseMono
             _ => 0
         };
         _energy += energy;
-        _energy = Mathf.Clamp(_energy, 0, 100);
+        _energy = Mathf.Clamp(_energy, 0, _gameSetting.maxEnergy);
     }
 
     public void SetData(Player player)
@@ -34,7 +38,21 @@ public class SkillMgr : BaseMono
     public void ResetData()
     {
         _energy = 0;
-        _energy = _gameSetting.maxEnergy;
+
+        _p1PrimaryLastUseTime = float.MinValue;
+        _p1SecondaryLastUseTime = float.MinValue;
+        _p2PrimaryLastUseTime = float.MinValue;
+    }
+
+    private bool IsSkillOnCooldown(float lastUseTime, float cooldownTime)
+    {
+        return Time.time - lastUseTime < cooldownTime;
+    }
+
+    private float GetSkillRemainingCooldown(float lastUseTime, float cooldownTime)
+    {
+        var elapsed = Time.time - lastUseTime;
+        return Mathf.Max(0, cooldownTime - elapsed);
     }
 
     private (NPC, float) GetNearestNpc()
@@ -84,25 +102,51 @@ public class SkillMgr : BaseMono
         }
 
         _energy = 0;
+        _p1PrimaryLastUseTime = Time.time;
     }
 
     public void OnP1SecondarySkill()
     {
-        //todo CD
+        if (IsSkillOnCooldown(_p1SecondaryLastUseTime, _gameSetting.p1SecondaryCd))
+        {
+            var remaining = GetSkillRemainingCooldown(_p1SecondaryLastUseTime, _gameSetting.p1SecondaryCd);
+            Debug.Log($"P1副技能CD中，剩余: {remaining:F1}秒");
+            return;
+        }
+
         var maskName = "随机面具名字";
         TriggerEvent(EventKey.MaskMatchType, maskName);
+
+        _p1SecondaryLastUseTime = Time.time;
     }
 
     public void OnP2PrimarySkill()
     {
-        //todo CD
+        if (IsSkillOnCooldown(_p2PrimaryLastUseTime, _gameSetting.p2AutoPrimaryTime))
+        {
+            var remaining = GetSkillRemainingCooldown(_p2PrimaryLastUseTime, _gameSetting.p2AutoPrimaryTime);
+            Debug.Log($"P2主技能CD中，剩余: {remaining:F1}秒");
+            return;
+        }
+
         if (_npcManager.Scapegoats.Count == 0) return;
+
         var npc = _npcManager.Scapegoats[0];
         (_player.transform.position, npc.transform.position) = (npc.transform.position, _player.transform.position);
         npc.ResetMovement();
+
+        _p2PrimaryLastUseTime = Time.time; 
     }
 
-    public void OnP2SecondarySkill()
+    public float GetP1SecondaryCooldownProgress()
     {
+        var elapsed = Time.time - _p1SecondaryLastUseTime;
+        return Mathf.Clamp01(elapsed / _gameSetting.p1SecondaryCd);
+    }
+
+    public float GetP2PrimaryCooldownProgress()
+    {
+        var elapsed = Time.time - _p2PrimaryLastUseTime;
+        return Mathf.Clamp01(elapsed / _gameSetting.p2PrimaryCd);
     }
 }
