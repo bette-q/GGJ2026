@@ -8,8 +8,9 @@ public sealed class NPCEventListener : BaseMono
     [SerializeField] private Material[] beatMaterials = new Material[3];
     //[SerializeField] private GameObject NPC;
 
-    private void Awake()
+    protected override void Awake()
     {
+        base.Awake();
         targetRenderer = GetComponent<Renderer>();
     }
 

@@ -8,6 +8,7 @@ using FMODUnity;
 public sealed class FMODManager : MonoBehaviour
 {
     [SerializeField] private string eventPath = "event:/MX/Music";
+    [SerializeField] private int startStage = 0;
 
     public static event Action<string, int> MarkerHit;
     public static FMODManager Instance { get; private set; }
@@ -15,6 +16,7 @@ public sealed class FMODManager : MonoBehaviour
     private EventInstance _instance;
     private GCHandle _thisHandle;
     private bool _isStarted;
+    private bool _isShuttingDown;
 
     private static readonly EVENT_CALLBACK MarkerCallback = OnMarkerCallback;
 
@@ -33,10 +35,12 @@ public sealed class FMODManager : MonoBehaviour
             return;
         }
 
+        _isShuttingDown = false;
         _instance = RuntimeManager.CreateInstance(eventPath);
         _thisHandle = GCHandle.Alloc(this);
         _instance.setUserData(GCHandle.ToIntPtr(_thisHandle));
         _instance.setCallback(MarkerCallback, EVENT_CALLBACK_TYPE.TIMELINE_MARKER);
+        _instance.setParameterByName("Stage", startStage);
         _instance.start();
         _isStarted = true;
     }
@@ -48,11 +52,24 @@ public sealed class FMODManager : MonoBehaviour
             Instance = null;
         }
 
+        ShutdownInstance();
+    }
+
+    private void OnDestroy()
+    {
+        ShutdownInstance();
+    }
+
+    private void ShutdownInstance()
+    {
         if (!_isStarted)
         {
             return;
         }
 
+        _isShuttingDown = true;
+        _instance.setCallback(null, EVENT_CALLBACK_TYPE.TIMELINE_MARKER);
+        _instance.setUserData(IntPtr.Zero);
         _instance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
         _instance.release();
         _instance.clearHandle();
@@ -102,10 +119,17 @@ public sealed class FMODManager : MonoBehaviour
             return RESULT.OK;
         }
 
-        var handle = GCHandle.FromIntPtr(userDataPtr);
-        if (handle.Target is FMODManager conductor)
+        try
         {
-            conductor.HandleMarker(markerName, positionMs);
+            var handle = GCHandle.FromIntPtr(userDataPtr);
+            if (handle.Target is FMODManager conductor && !conductor._isShuttingDown)
+            {
+                conductor.HandleMarker(markerName, positionMs);
+            }
+        }
+        catch (ArgumentException)
+        {
+            return RESULT.OK;
         }
 
         return RESULT.OK;
