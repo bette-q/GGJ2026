@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 public class Player : BaseMono
 {
     public bool IsPlayer1 => _isPlayer1;
-    
+
     private bool _isPlayer1;
     private InputSystem_Actions _inputActions;
     private InputAction _moveAction;
@@ -50,7 +50,7 @@ public class Player : BaseMono
     {
         _skillMgr.ResetData();
     }
-    
+
     private void Update()
     {
         if (_moveAction == null) return;
@@ -60,20 +60,26 @@ public class Player : BaseMono
             transform.position += new Vector3(input.x, input.y, 0) * (_gameSetting.moveSpeed * Time.deltaTime);
         }
     }
-    
+
+    private void SwitchMask(string maskName)
+    {
+        if (_isPlayer1) return;
+        TriggerEvent(EventKey.PlayerSwitchMask, maskName);
+    }
+
     private void OnMaskSwitch1(InputAction.CallbackContext context)
     {
-        Debug.Log($"Player{(_isPlayer1 ? "1" : "2")} - MaskSwitch1 按下");
+        SwitchMask("maskName");
     }
 
     private void OnMaskSwitch2(InputAction.CallbackContext context)
     {
-        Debug.Log($"Player{(_isPlayer1 ? "1" : "2")} - MaskSwitch2 按下");
+        SwitchMask("maskName");
     }
 
     private void OnMaskSwitch3(InputAction.CallbackContext context)
     {
-        Debug.Log($"Player{(_isPlayer1 ? "1" : "2")} - MaskSwitch3 按下");
+        SwitchMask("maskName");
     }
 
     private void OnSkillPrimary(InputAction.CallbackContext context)
@@ -90,7 +96,7 @@ public class Player : BaseMono
 
     private void OnSkillSecondary(InputAction.CallbackContext context)
     {
-        if (!_isPlayer1)
+        if (_isPlayer1)
         {
             _skillMgr.OnP1SecondarySkill();
         }

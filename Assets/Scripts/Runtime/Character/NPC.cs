@@ -22,17 +22,25 @@ public class NPC : BaseMono
     {
         _isScapegoat = isScapegoat;
     }
-    
+
 
     protected override void InitEvent()
     {
         AddEvent(EventKey.NpcSwitchMask, OnSwitchMask);
+        AddEvent(EventKey.NpcSwitchMask, OnPlayerSwitchMask);
+    }
+
+    private void OnPlayerSwitchMask(object obj)
+    {
+        if (!_isScapegoat) return;
+        var maskName = obj as string;
+        Debug.Log($"NPC切换了面具{maskName}");
     }
 
     private void OnSwitchMask(object obj)
     {
-        var maskName = obj as string;
         if (_isScapegoat) return;
+        var maskName = obj as string;
         Debug.Log($"NPC切换了面具{maskName}");
     }
 

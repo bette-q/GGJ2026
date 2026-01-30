@@ -8,6 +8,7 @@ public class EventKey
     public const string GameEnd = "GameEnd";
 
     public const string NpcSwitchMask = "NpcSwitchMask";
+    public const string PlayerSwitchMask = "PlayerSwitchMask";
     public const string MaskMatchType = "MaskMatchType";
 }
 
