@@ -9,6 +9,7 @@ public sealed class FMODManager : MonoBehaviour
 {
     [SerializeField] private string eventPath = "event:/MX/Music";
     [SerializeField] private int startStage = 0;
+    [SerializeField] private int startTimeMs = 0;
 
     public static event Action<string, int> MarkerHit;
     public static FMODManager Instance { get; private set; }
@@ -41,6 +42,12 @@ public sealed class FMODManager : MonoBehaviour
         _instance.setUserData(GCHandle.ToIntPtr(_thisHandle));
         _instance.setCallback(MarkerCallback, EVENT_CALLBACK_TYPE.TIMELINE_MARKER);
         _instance.setParameterByName("Stage", startStage);
+#if UNITY_EDITOR
+        if (startTimeMs > 0)
+        {
+            _instance.setTimelinePosition(startTimeMs);
+        }
+#endif
         _instance.start();
         _isStarted = true;
     }

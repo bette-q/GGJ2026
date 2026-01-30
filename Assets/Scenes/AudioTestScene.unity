@@ -552,7 +552,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetRenderer: {fileID: 816175517}
-  beatMarkerName: beats
+  beatMarkerName: Beat
   beatMaterials:
   - {fileID: 2100000, guid: f64e6be18da2ba146a36c76c2e67dc68, type: 2}
   - {fileID: 2100000, guid: fadeaaf60d5adf947a2eb8d480c94aa2, type: 2}

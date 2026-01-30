@@ -57,7 +57,7 @@ public sealed class MarkerRhythmJudge : BaseMono
         }
 
         var diffMs = Mathf.Abs(positionMs - nearestBeatTimeMs);
-        Debug.Log($"Rhythm judge: input {positionMs}ms vs beat {nearestBeatTimeMs}ms (diff {diffMs:0.0}ms)");
+        //Debug.Log($"Rhythm judge: input {positionMs}ms vs beat {nearestBeatTimeMs}ms (diff {diffMs:0.0}ms)");
         if (nearestBeatIndex < _beats.Count)
         {
             ResolveBeat(nearestBeatIndex);
@@ -67,8 +67,7 @@ public sealed class MarkerRhythmJudge : BaseMono
             _pendingEarlyHitTimeMs = positionMs;
         }
 
-        var isMaskMatch = true;
-        //pressedMaskIndex == GameManager.Instance.CurrentNpcMaskIndex;
+        var isMaskMatch = pressedMaskIndex == GameManager.Instance.CurrentNpcMaskIndex;
 
         if (!isMaskMatch)
         {
