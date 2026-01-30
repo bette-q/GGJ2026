@@ -1,0 +1,85 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class NPCManager : BaseMono
+{
+    private Bounds _bounds;
+    private Transform _npcRoot;
+    private List<NPC> _npcPool = new();
+    private Transform _moveRange;
+
+    private Player _player1;
+    private Player _player2;
+
+    protected override void InitComponent()
+    {
+        _npcRoot = new GameObject("NPCRoot").transform;
+        _npcRoot.localPosition = Vector3.zero;
+        _moveRange = GameObject.Find("MovementRange").transform;
+        DontDestroyOnLoad(_npcRoot);
+    }
+
+    protected override void OnInit()
+    {
+        base.OnInit();
+        Spawn();
+    }
+
+    private Vector3 GetRandomPosition()
+    {
+        var randomX = Random.Range(_bounds.min.x, _bounds.max.x);
+        var randomY = Random.Range(_bounds.min.y, _bounds.max.y);
+        return new Vector3(randomX, randomY, _moveRange.position.z);
+    }
+
+    public void Spawn()
+    {
+        var npcPrefab = Resources.Load<GameObject>("NPC");
+        var count = Random.Range(_gameSetting.minNpcCount, _gameSetting.maxNpcCount);
+        Debug.Log($"count========{count}");
+        _bounds = _moveRange.GetComponent<Collider2D>().bounds;
+
+        foreach (var npc in _npcPool)
+        {
+            npc.gameObject.SetActive(false);
+        }
+
+        for (var i = 0; i < count; i++)
+        {
+            GameObject npc;
+            if (i < _npcPool.Count)
+            {
+                npc = _npcPool[i].gameObject;
+                npc.SetActive(true);
+            }
+            else
+            {
+                npc = Instantiate(npcPrefab, _npcRoot);
+                var npcComponent = npc.GetComponent<NPC>();
+                npcComponent.SetData(_bounds);
+                _npcPool.Add(npcComponent);
+            }
+
+            npc.transform.position = GetRandomPosition();
+        }
+
+        var playerPrefab = Resources.Load<GameObject>("Player");
+        if (_player1 is null)
+        {
+            var p1 = Instantiate(playerPrefab, _npcRoot);
+            _player1 = p1.GetComponent<Player>();
+            _player1.SetData(true);
+        }
+
+        if (_player2 is null)
+        {
+            var p2 = Instantiate(playerPrefab, _npcRoot);
+            _player2 = p2.GetComponent<Player>();
+            _player2.SetData(false);
+        }
+
+        _player1.transform.position = GetRandomPosition();
+        _player2.transform.position = GetRandomPosition();
+    }
+}

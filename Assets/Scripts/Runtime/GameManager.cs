@@ -9,7 +9,6 @@ public class GameManager : MonoBehaviour
 
     private UIRoot _uiRoot;
     private static GameManager _instance;
-
     public int CurrentNpcMaskIndex { get; private set; } = -1;
 
     public void SetCurrentNpcMaskIndex(int maskIndex)

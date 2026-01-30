@@ -8,6 +8,10 @@ public class GameSetting : ScriptableObject
     [Header("Energy")] public float maxEnergy = 100f;
 
     [Header("Movement")] public float moveSpeed = 5f;
+    public float npcMinWaitTime = 1f;
+    public float npcMaxWaitTime = 4f;
+    public float npcMaxSingleMovementDistance = 5f;
+    public float npcMinSingleMovementDistance = 1f;
 
     [Header("Volume")] public float volume = 0.5f;
 
@@ -16,6 +20,8 @@ public class GameSetting : ScriptableObject
     public float goodWindowMs = 160f;
 
     [Header("Game")] public int roundDuration = 120;
+    public int maxNpcCount = 30;
+    public int minNpcCount = 25;
 }
 
 
