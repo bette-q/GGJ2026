@@ -9,7 +9,14 @@ public sealed class MarkerRhythmJudge : BaseMono
     [SerializeField] private string beatMarkerName = "Beat";
     [SerializeField] private int maxCachedBeats = 16;
 
-    private readonly List<int> _beatTimesMs = new List<int>(16);
+    private struct BeatRecord
+    {
+        public int TimeMs;
+        public bool Resolved;
+    }
+
+    private readonly List<BeatRecord> _beats = new List<BeatRecord>(16);
+    private int _pendingEarlyHitTimeMs = -1;
 
     private void OnEnable()
     {
@@ -23,28 +30,45 @@ public sealed class MarkerRhythmJudge : BaseMono
 
     private void Update()
     {
-        var pressedMaskIndex = GetPressedMaskIndex();
-        if (pressedMaskIndex < 0)
-        {
-            return;
-        }
-
         if (FMODManager.Instance == null || !FMODManager.Instance.TryGetTimelinePositionMs(out var positionMs))
         {
             Debug.LogWarning("Rhythm judge: FMOD conductor not ready.");
             return;
         }
 
-        if (_beatTimesMs.Count == 0)
+        ProcessAutoMisses(positionMs);
+
+        var pressedMaskIndex = GetPressedMaskIndex();
+        if (pressedMaskIndex < 0)
+        {
+            return;
+        }
+
+        if (_beats.Count == 0)
         {
             Debug.LogWarning("Rhythm judge: no beat markers received yet.");
             return;
         }
 
-        var nearestBeatTimeMs = GetNearestBeatTimeMs(positionMs);
-        var diffMs = Mathf.Abs(positionMs - nearestBeatTimeMs);
+        var nearestBeatIndex = GetNearestBeatIndex(positionMs, out var nearestBeatTimeMs);
+        if (nearestBeatIndex < 0)
+        {
+            return;
+        }
 
-        var isMaskMatch = pressedMaskIndex == GameManager.Instance.CurrentNpcMaskIndex;
+        var diffMs = Mathf.Abs(positionMs - nearestBeatTimeMs);
+        Debug.Log($"Rhythm judge: input {positionMs}ms vs beat {nearestBeatTimeMs}ms (diff {diffMs:0.0}ms)");
+        if (nearestBeatIndex < _beats.Count)
+        {
+            ResolveBeat(nearestBeatIndex);
+        }
+        else
+        {
+            _pendingEarlyHitTimeMs = positionMs;
+        }
+
+        var isMaskMatch = true;
+        //pressedMaskIndex == GameManager.Instance.CurrentNpcMaskIndex;
 
         if (!isMaskMatch)
         {
@@ -75,39 +99,59 @@ public sealed class MarkerRhythmJudge : BaseMono
             return;
         }
 
-        if (_beatTimesMs.Count > 0 && positionMs < _beatTimesMs[_beatTimesMs.Count - 1])
+        if (_beats.Count > 0 && positionMs < _beats[_beats.Count - 1].TimeMs)
         {
-            _beatTimesMs.Clear();
+            _beats.Clear();
         }
 
-        _beatTimesMs.Add(positionMs);
+        var record = new BeatRecord { TimeMs = positionMs, Resolved = false };
 
-        if (_beatTimesMs.Count > maxCachedBeats)
+        if (_pendingEarlyHitTimeMs >= 0)
         {
-            _beatTimesMs.RemoveAt(0);
+            var diffMs = Mathf.Abs(_pendingEarlyHitTimeMs - positionMs);
+            if (diffMs <= _gameSetting.goodWindowMs)
+            {
+                record.Resolved = true;
+                _pendingEarlyHitTimeMs = -1;
+            }
+        }
+
+        _beats.Add(record);
+
+        if (_beats.Count > maxCachedBeats)
+        {
+            _beats.RemoveAt(0);
         }
     }
 
-    private int GetNearestBeatTimeMs(int positionMs)
+    private int GetNearestBeatIndex(int positionMs, out int nearestBeatTimeMs)
     {
-        var nearestBeatTimeMs = _beatTimesMs[0];
+        nearestBeatTimeMs = 0;
+        if (_beats.Count == 0)
+        {
+            return -1;
+        }
+
+        var nearestIndex = 0;
+        nearestBeatTimeMs = _beats[0].TimeMs;
         var bestDiff = Mathf.Abs(positionMs - nearestBeatTimeMs);
 
-        for (var i = 1; i < _beatTimesMs.Count; i++)
+        for (var i = 1; i < _beats.Count; i++)
         {
-            var candidate = _beatTimesMs[i];
+            var candidate = _beats[i].TimeMs;
             var diff = Mathf.Abs(positionMs - candidate);
             if (diff < bestDiff)
             {
                 bestDiff = diff;
                 nearestBeatTimeMs = candidate;
+                nearestIndex = i;
             }
         }
 
-        if (_beatTimesMs.Count >= 2)
+        if (_beats.Count >= 2)
         {
-            var last = _beatTimesMs[_beatTimesMs.Count - 1];
-            var prev = _beatTimesMs[_beatTimesMs.Count - 2];
+            var last = _beats[_beats.Count - 1].TimeMs;
+            var prev = _beats[_beats.Count - 2].TimeMs;
             var interval = last - prev;
             if (interval > 0)
             {
@@ -116,11 +160,12 @@ public sealed class MarkerRhythmJudge : BaseMono
                 if (predictedDiff < bestDiff)
                 {
                     nearestBeatTimeMs = predictedNext;
+                    nearestIndex = _beats.Count;
                 }
             }
         }
 
-        return nearestBeatTimeMs;
+        return nearestIndex;
     }
 
     private int GetPressedMaskIndex()
@@ -141,5 +186,37 @@ public sealed class MarkerRhythmJudge : BaseMono
         }
 
         return -1;
+    }
+
+    private void ProcessAutoMisses(int positionMs)
+    {
+        for (var i = 0; i < _beats.Count; i++)
+        {
+            if (_beats[i].Resolved)
+            {
+                continue;
+            }
+
+            var missDeadline = _beats[i].TimeMs + _gameSetting.goodWindowMs;
+            if (positionMs > missDeadline)
+            {
+                ResolveBeat(i);
+                TriggerEvent(EventKey.MaskMatchType, MaskMatchType.Miss);
+                Debug.Log($"AUTO MISS ({_beats[i].TimeMs}ms)");
+            }
+        }
+    }
+
+    private void ResolveBeat(int beatIndex)
+    {
+        if (beatIndex < 0 || beatIndex >= _beats.Count)
+        {
+            _pendingEarlyHitTimeMs = -1;
+            return;
+        }
+
+        var record = _beats[beatIndex];
+        record.Resolved = true;
+        _beats[beatIndex] = record;
     }
 }
