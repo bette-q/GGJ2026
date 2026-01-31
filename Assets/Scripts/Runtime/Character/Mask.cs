@@ -13,6 +13,8 @@ public class Mask : BaseMono
     private Player _player;
     private PlayerMaskType _curMaskType;
 
+    public PlayerMaskType CurMaskType => _curMaskType;
+
     protected override void InitComponent()
     {
         _anim = gameObject.GetChildComponent<Animation>("Move");
@@ -64,9 +66,10 @@ public class Mask : BaseMono
         SetImage(_right, false);
     }
 
-    public void SetDirection(bool isToLeft)
+    public float SetDirection(bool isToLeft)
     {
         var anim = isToLeft ? "MoveLeft" : "MoveRight";
         _anim.Play(anim);
+        return _anim.GetClip(anim).length;
     }
 }

@@ -12,12 +12,15 @@ public class NPCManager : BaseMono
 
     private Player _player1;
     private Player _player2;
+    private NPC _normalNpc;
 
     public List<NPC> NpcPool => _npcPool;
     public Player Player2 => _player2;
     public Player Player1 => _player1;
 
     public List<NPC> Scapegoats => _scapegoats;
+
+    public NPC NormalNpc => _normalNpc;
 
 
     protected override void InitComponent()
@@ -27,7 +30,7 @@ public class NPCManager : BaseMono
         _moveRange = GameObject.Find("MovementRange").transform;
         DontDestroyOnLoad(_npcRoot);
     }
-    
+
     private Vector3 GetRandomPosition()
     {
         var randomX = Random.Range(_bounds.min.x, _bounds.max.x);
@@ -75,6 +78,8 @@ public class NPCManager : BaseMono
             npc.SetScapegoat(true);
             _scapegoats.Add(npc);
         }
+
+        _normalNpc = _npcPool[_gameSetting.p2ScapegoatCount + 1];
 
         var playerPrefab = Resources.Load<GameObject>("Player");
         if (_player1 is null)

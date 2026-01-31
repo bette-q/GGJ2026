@@ -6,19 +6,30 @@ using UnityEngine.InputSystem;
 public class Player : BaseMono
 {
     public bool IsPlayer1 => _isPlayer1;
-
     public SkillMgr SkillMgr => _skillMgr;
 
     private bool _isPlayer1;
     private InputSystem_Actions _inputActions;
     private InputAction _moveAction;
     private SkillMgr _skillMgr;
+    private Mask _mask;
+    private bool _isLeft;
+    private Vector3 _lastPosition;
+    private bool _canMove = true;
+    private Coroutine _directionSwitchCoroutine;
 
     protected override void InitComponent()
     {
         _inputActions = new InputSystem_Actions();
         _skillMgr = gameObject.AddComponent<SkillMgr>();
         _skillMgr.SetData(this);
+        _mask = gameObject.GetComponent<Mask>();
+    }
+
+    protected override void OnInit()
+    {
+        _isLeft = true;
+        _lastPosition = transform.position;
     }
 
     public void SetData(bool isPlayer1)
@@ -46,13 +57,19 @@ public class Player : BaseMono
         }
 
         _inputActions.Enable();
+        _mask?.SetDirection(_isLeft);
     }
 
     public void ResetData()
     {
         _skillMgr.ResetData();
+        _canMove = true;
+        if (_directionSwitchCoroutine != null)
+        {
+            StopCoroutine(_directionSwitchCoroutine);
+            _directionSwitchCoroutine = null;
+        }
     }
-
 
     private void Update()
     {
@@ -65,19 +82,53 @@ public class Player : BaseMono
 
         if (Input.GetKeyDown(KeyCode.T))
         {
-            TriggerEvent(EventKey.NpcSwitchMask,Extensions.RandomOne());
+            TriggerEvent(EventKey.NpcSwitchMask, Extensions.RandomOne());
         }
+
         #endregion
-        
+
         if (_gameManager.CurGameState != GameState.Gameplay && _gameManager.CurGameState != GameState.BeforeGameStart) return;
-        if (_moveAction == null) return;
+        if (_moveAction == null || !_canMove) return;
+        
         var input = _moveAction.ReadValue<Vector2>();
         if (input != Vector2.zero)
         {
             transform.position += new Vector3(input.x, input.y, 0) * (_gameSetting.moveSpeed * Time.deltaTime);
+            
+            if (input.x != 0)
+            {
+                var nextIsLeft = input.x < 0;
+                
+                if (nextIsLeft != _isLeft)
+                {
+                    if (_directionSwitchCoroutine != null)
+                    {
+                        StopCoroutine(_directionSwitchCoroutine);
+                    }
+                    _directionSwitchCoroutine = StartCoroutine(HandleDirectionSwitch(nextIsLeft));
+                }
+            }
+            
+            _lastPosition = transform.position;
         }
     }
     
+    private IEnumerator HandleDirectionSwitch(bool nextIsLeft)
+    {
+        _canMove = false;
+        
+        var delay = _mask?.SetDirection(nextIsLeft) ?? 0f;
+        _isLeft = nextIsLeft;
+        
+        if (delay > 0)
+        {
+            yield return new WaitForSeconds(delay);
+        }
+        
+        _canMove = true;
+        _directionSwitchCoroutine = null;
+    }
+
     private void SwitchMask(PlayerMaskType maskType)
     {
         if (_isPlayer1) return;
@@ -86,25 +137,25 @@ public class Player : BaseMono
 
     private void OnMaskSwitch1(InputAction.CallbackContext context)
     {
-        if(_gameManager.CurGameState != GameState.Gameplay) return;
+        if (_gameManager.CurGameState != GameState.Gameplay) return;
         SwitchMask(PlayerMaskType.Mask1);
     }
 
     private void OnMaskSwitch2(InputAction.CallbackContext context)
     {
-        if(_gameManager.CurGameState != GameState.Gameplay) return;
+        if (_gameManager.CurGameState != GameState.Gameplay) return;
         SwitchMask(PlayerMaskType.Mask2);
     }
 
     private void OnMaskSwitch3(InputAction.CallbackContext context)
     {
-        if(_gameManager.CurGameState != GameState.Gameplay) return;
+        if (_gameManager.CurGameState != GameState.Gameplay) return;
         SwitchMask(PlayerMaskType.Mask3);
     }
 
     private void OnSkillPrimary(InputAction.CallbackContext context)
     {
-        if(_gameManager.CurGameState != GameState.Gameplay) return;
+        if (_gameManager.CurGameState != GameState.Gameplay) return;
         if (_isPlayer1)
         {
             _skillMgr.OnP1PrimarySkill();
@@ -117,7 +168,7 @@ public class Player : BaseMono
 
     private void OnSkillSecondary(InputAction.CallbackContext context)
     {
-        if(_gameManager.CurGameState != GameState.Gameplay) return;
+        if (_gameManager.CurGameState != GameState.Gameplay) return;
         if (_isPlayer1)
         {
             _skillMgr.OnP1SecondarySkill();

@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 
 /// <summary>
 /// Event Define
@@ -41,9 +42,12 @@ public static class Extensions
 {
     public static PlayerMaskType RandomOne()
     {
+        var curMask = GameManager.NpcManager.NormalNpc.GetMaskType();
         var values = (PlayerMaskType[])Enum.GetValues(typeof(PlayerMaskType));
-        return values[UnityEngine.Random.Range(0, values.Length)];
+        var availableMasks = values.Where(mask => mask != curMask).ToArray();
+        return availableMasks[UnityEngine.Random.Range(0, availableMasks.Length)];
     }
+
 
     public static string GetMaskName(this PlayerMaskType type, bool isLeft)
     {
