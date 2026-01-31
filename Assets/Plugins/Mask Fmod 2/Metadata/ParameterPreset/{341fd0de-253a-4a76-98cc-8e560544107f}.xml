@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="ParameterPreset" id="{341fd0de-253a-4a76-98cc-8e560544107f}">
+		<property name="name">
+			<value>Stage</value>
+		</property>
+		<relationship name="folder">
+			<destination>{57a10ab8-3452-4b21-bfa2-1a598e2a0a5a}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{387dc150-6ecf-4c31-b38c-07bc48f57d28}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{387dc150-6ecf-4c31-b38c-07bc48f57d28}">
+		<property name="parameterType">
+			<value>2</value>
+		</property>
+		<property name="maximum">
+			<value>2</value>
+		</property>
+		<property name="enumerationLabels">
+			<value>Intro</value>
+			<value>Main Mx</value>
+		</property>
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>
