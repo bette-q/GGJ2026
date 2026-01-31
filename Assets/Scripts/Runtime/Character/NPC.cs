@@ -27,14 +27,14 @@ public class NPC : BaseMono
     protected override void InitEvent()
     {
         AddEvent(EventKey.NpcSwitchMask, OnSwitchMask);
-        AddEvent(EventKey.NpcSwitchMask, OnPlayerSwitchMask);
+        AddEvent(EventKey.PlayerSwitchMask, OnPlayerSwitchMask);
     }
 
     private void OnPlayerSwitchMask(object obj)
     {
         if (!_isScapegoat) return;
         var maskName = obj as string;
-        Debug.Log($"NPC切换了面具{maskName}");
+        Debug.Log($"信徒切换了面具{maskName}");
     }
 
     private void OnSwitchMask(object obj)

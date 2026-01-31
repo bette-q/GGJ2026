@@ -13,7 +13,12 @@ public class GameEndView : BaseMono
         _reStartBtn = gameObject.GetChildComponent<Button>("ReStartBtn");
         _quitBtn = gameObject.GetChildComponent<Button>("QuitBtn");
 
-        _reStartBtn.onClick.AddListener(() => { _gameManager.UIRoot.OpenView(nameof(MainView)); });
+        _reStartBtn.onClick.AddListener(() =>
+        {
+            _gameManager.UIRoot.OpenView<WaitStartView>();
+            _npcManager.Spawn();
+            _gameManager.ChangeState(GameState.BeforeGameStart);
+        });
         _quitBtn.onClick.AddListener(() =>
         {
 #if UNITY_EDITOR
@@ -22,5 +27,11 @@ public class GameEndView : BaseMono
     Application.Quit();
 #endif
         });
+        
+    }
+
+    public void SetData(bool isSuccessP1)
+    {
+        
     }
 }

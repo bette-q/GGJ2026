@@ -7,6 +7,8 @@ public class Player : BaseMono
 {
     public bool IsPlayer1 => _isPlayer1;
 
+    public SkillMgr SkillMgr => _skillMgr;
+
     private bool _isPlayer1;
     private InputSystem_Actions _inputActions;
     private InputAction _moveAction;
@@ -51,8 +53,19 @@ public class Player : BaseMono
         _skillMgr.ResetData();
     }
 
+
     private void Update()
     {
+        #region 测试需要删除
+
+        if (Input.GetKeyDown(KeyCode.R))
+        {
+            _skillMgr.Energy = 100;
+        }
+
+        #endregion
+        
+        if (_gameManager.CurGameState != GameState.Gameplay && _gameManager.CurGameState != GameState.BeforeGameStart) return;
         if (_moveAction == null) return;
         var input = _moveAction.ReadValue<Vector2>();
         if (input != Vector2.zero)
@@ -60,30 +73,34 @@ public class Player : BaseMono
             transform.position += new Vector3(input.x, input.y, 0) * (_gameSetting.moveSpeed * Time.deltaTime);
         }
     }
-
-    private void SwitchMask(string maskName)
+    
+    private void SwitchMask(PlayerMaskType maskType)
     {
         if (_isPlayer1) return;
-        TriggerEvent(EventKey.PlayerSwitchMask, maskName);
+        TriggerEvent(EventKey.PlayerSwitchMask, maskType);
     }
 
     private void OnMaskSwitch1(InputAction.CallbackContext context)
     {
-        SwitchMask("maskName");
+        if(_gameManager.CurGameState != GameState.Gameplay) return;
+        SwitchMask(PlayerMaskType.Mask1);
     }
 
     private void OnMaskSwitch2(InputAction.CallbackContext context)
     {
-        SwitchMask("maskName");
+        if(_gameManager.CurGameState != GameState.Gameplay) return;
+        SwitchMask(PlayerMaskType.Mask2);
     }
 
     private void OnMaskSwitch3(InputAction.CallbackContext context)
     {
-        SwitchMask("maskName");
+        if(_gameManager.CurGameState != GameState.Gameplay) return;
+        SwitchMask(PlayerMaskType.Mask3);
     }
 
     private void OnSkillPrimary(InputAction.CallbackContext context)
     {
+        if(_gameManager.CurGameState != GameState.Gameplay) return;
         if (_isPlayer1)
         {
             _skillMgr.OnP1PrimarySkill();
@@ -96,6 +113,7 @@ public class Player : BaseMono
 
     private void OnSkillSecondary(InputAction.CallbackContext context)
     {
+        if(_gameManager.CurGameState != GameState.Gameplay) return;
         if (_isPlayer1)
         {
             _skillMgr.OnP1SecondarySkill();

@@ -19,8 +19,8 @@ public class MenuView : BaseMono
         _volume.minValue = 0;
         _startBtn.onClick.AddListener(() =>
         {
-            _gameManager.UIRoot.OpenView(nameof(MainView));
-            TriggerEvent(EventKey.GameStart);
+            var view= _gameManager.UIRoot.OpenView<StoryView>();
+            view?.Play();
         });
         _quitBtn.onClick.AddListener(() =>
         {

@@ -7,12 +7,14 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance => _instance ??= GameObject.Find("GameManager").GetComponent<GameManager>();
     public static NPCManager NpcManager => _npcManager ??= GameObject.Find("GameManager").GetComponent<NPCManager>();
     public UIRoot UIRoot => _uiRoot ??= GameObject.Find("UIRoot").GetComponent<UIRoot>();
+    public GameState CurGameState { get; private set; }
 
     private UIRoot _uiRoot;
     private static GameManager _instance;
     private static NPCManager _npcManager;
     public int CurrentNpcMaskIndex { get; private set; } = -1;
     public float GameStartTime { get; private set; }
+
 
     public void SetCurrentNpcMaskIndex(int maskIndex)
     {
@@ -22,5 +24,19 @@ public class GameManager : MonoBehaviour
     public void SetGameStartTime()
     {
         GameStartTime = Time.time;
+    }
+
+
+    public void ChangeState(GameState newState)
+    {
+        CurGameState = newState;
+        if (CurGameState == GameState.Gameplay)
+        {
+            EventMgr.TriggerEvent(EventKey.GameStart);
+        }
+        else if (CurGameState == GameState.GameOver)
+        {
+            EventMgr.TriggerEvent(EventKey.GameEnd);
+        }
     }
 }

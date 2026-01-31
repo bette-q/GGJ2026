@@ -27,13 +27,7 @@ public class NPCManager : BaseMono
         _moveRange = GameObject.Find("MovementRange").transform;
         DontDestroyOnLoad(_npcRoot);
     }
-
-    protected override void OnInit()
-    {
-        base.OnInit();
-        Spawn();
-    }
-
+    
     private Vector3 GetRandomPosition()
     {
         var randomX = Random.Range(_bounds.min.x, _bounds.max.x);
@@ -58,8 +52,10 @@ public class NPCManager : BaseMono
             GameObject npc;
             if (i < _npcPool.Count)
             {
-                npc = _npcPool[i].gameObject;
+                var npcComp = _npcPool[i];
+                npc = npcComp.gameObject;
                 npc.SetActive(true);
+                npcComp.ResetMovement();
             }
             else
             {

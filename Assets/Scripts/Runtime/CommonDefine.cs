@@ -1,3 +1,5 @@
+using System;
+
 /// <summary>
 /// Event Define
 /// </summary>
@@ -12,9 +14,34 @@ public class EventKey
     public const string MaskMatchType = "MaskMatchType";
 }
 
+public enum GameState
+{
+    None,
+    BeforeGameStart,
+    Gameplay,
+    GameOver,
+}
+
+
 public enum MaskMatchType
 {
     Miss,
     Perfect,
     Good,
+}
+
+public enum PlayerMaskType
+{
+    Mask1,
+    Mask2,
+    Mask3,
+}
+
+public static class Extensions
+{
+    public static PlayerMaskType RandomOne()
+    {
+        var values = (PlayerMaskType[])Enum.GetValues(typeof(PlayerMaskType));
+        return values[UnityEngine.Random.Range(0, values.Length)];
+    }
 }

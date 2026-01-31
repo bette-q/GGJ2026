@@ -6,27 +6,47 @@ using UnityEngine;
 
 public class UIRoot : BaseMono
 {
-    private GameObject _menuView;
-    private GameObject _mainView;
-    private GameObject _gameEndView;
-
+    private List<BaseMono> _uiviews = new List<BaseMono>();
     protected override void InitComponent()
     {
-        base.InitComponent();
-        _menuView = gameObject.GetChildGameObject("MenuView");
-        _mainView = gameObject.GetChildGameObject("MainView");
-        _gameEndView = gameObject.GetChildGameObject("GameEndView");
+        for (var i = 0; i < transform.childCount; i++)
+        {
+            var child = transform.GetChild(i);
+            var view = child.GetComponent<BaseMono>();
+            _uiviews.Add(view);
+        }
     }
 
     protected override void OnInit()
     {
-        OpenView(nameof(MenuView));
+        OpenView<MenuView>();
+        _gameManager.ChangeState(GameState.None);
     }
 
-    public void OpenView(string key)
+    public T OpenView<T>() where T : BaseMono
     {
-        _mainView.SetActive(key == nameof(MainView));
-        _menuView.SetActive(key == nameof(MenuView));
-        _gameEndView.SetActive(key == nameof(GameEndView));
+        T res = null;
+        foreach (var view in _uiviews)
+        {
+            if (view == null) continue;
+            var active = view is T;
+            if (active)
+            {
+                res = view as T;
+            }
+            view.gameObject.SetActive(active);
+        }
+        return res;
     }
+
+    public T GetView<T>() where T : BaseMono
+    {
+        foreach (var view in _uiviews)
+        {
+            if (view is T target)
+                return target;
+        }
+        return null;
+    }
+
 }

@@ -1,0 +1,230 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: "\u5C04\u706F1 8"
+  m_Shader: {fileID: 4800000, guid: 3028fa73142b56b4996bb0ef46ec0874, type: 3}
+  m_ValidKeywords: []
+  m_InvalidKeywords:
+  - _DISSOLVEMASKRGB_ON
+  - _DISSOLVETEX1RGB_ON
+  - _MASK2RGB_ON
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 3002
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BumpMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailAlbedoMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailNormalMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DissolveMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DissolveTex1:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DisturbanceMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DisturbanceTex1:
+        m_Texture: {fileID: 2800000, guid: b69ff04bd44a8424cb1615d522e15314, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DisturbanceTex2:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _EmissionMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: 03751cc55dfc755429ee4d0bc0ba1817, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex2:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Mask1:
+        m_Texture: {fileID: 2800000, guid: 553c5e4c23dca094ca2b84922dc67c50, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Mask2:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MetallicGlossMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OcclusionMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ParallaxMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RampTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _VertexOffsetMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _texcoord:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _texcoord2:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AlphaScale: 1
+    - _BumpAmt: 10
+    - _BumpScale: 1
+    - _ColorStrength: 1
+    - _CullMode: 2
+    - _Cutoff: 0.5
+    - _DepthFade1: 0.1
+    - _DetailNormalMapScale: 1
+    - _DissolveIntensityCustom1z1: 0
+    - _DissolveMaskADD: 0
+    - _DissolveMaskRGB: 1
+    - _DissolveMaskRotator: 0
+    - _DissolveMaskTexU: 0
+    - _DissolveMaskTexV: 0
+    - _DissolveRotator: 0
+    - _DissolveTex1RGB: 1
+    - _DissolveTex_U: 0
+    - _DissolveTex_V: 0
+    - _DissolveWidth: 0.1
+    - _DisturbanceMaskRGB: 0
+    - _DisturbanceMaskRotator: 0
+    - _DisturbanceMaskU: 0
+    - _DisturbanceMaskV: 0
+    - _DisturbanceScaleU: 0.005
+    - _DisturbanceScaleV: 0
+    - _DisturbanceTex1RGB: 0
+    - _DisturbanceTex1Rotator: 0
+    - _DisturbanceTex1U: 0.1
+    - _DisturbanceTex1V: 0.1
+    - _DisturbanceTex2RGB: 0
+    - _DisturbanceTex2Rotator1: 0
+    - _DisturbanceTex2U: 0
+    - _DisturbanceTex2V: 0
+    - _Dst1: 1
+    - _DstBlend: 0
+    - _GlossMapScale: 1
+    - _Glossiness: 0.5
+    - _GlossyReflections: 1
+    - _InvFade: 1
+    - _MainTex2Power: 1
+    - _MainTex2RGB: 0
+    - _MainTex2Rotator: 0
+    - _MainTex2SpeedU: 0
+    - _MainTex2SpeedV: 0
+    - _MainTexRGB: 0
+    - _MainTexRotator: 0
+    - _MainTexU1: 0
+    - _MainTexV1: 0
+    - _MaintexPower: 1
+    - _Mask1Power: 0.09
+    - _Mask1RGB: 0
+    - _Mask2RGB: 1
+    - _Mask2SpeedU: 0
+    - _Mask2SpeedV: 0
+    - _MaskRotator1: 0
+    - _MaskRotator2: 0
+    - _MaskSpeedU1: 0
+    - _MaskSpeedV1: 0
+    - _Metallic: 0
+    - _Mode: 0
+    - _NoiseSize: 5
+    - _NoiseTillingU: 2
+    - _Noise_SpeedU: 0.1
+    - _OcclusionStrength: 1
+    - _Parallax: 0.02
+    - _RampTexSpeedU: 0
+    - _RampTexSpeedV: 0
+    - _SmoothnessTextureChannel: 0
+    - _SoftaDissolve1: 1
+    - _SpecularHighlights: 1
+    - _SrcBlend: 1
+    - _TexBlendValue: 0
+    - _TexRGB: 0
+    - _UVSec: 0
+    - _UseDepth: 0
+    - _UseDissolve2: 0
+    - _UseDissolveMask: 0
+    - _UseDisturbance: 0
+    - _UseDisturbance1And2: 0
+    - _UseDisturbanceADD: 0
+    - _UseDisturbanceMask: 0
+    - _UseMainTex2: 0
+    - _UseMask01: 0
+    - _UseMask1And2: 0
+    - _UseMaskParticleCustom: 0
+    - _UseParticleCustom: 0
+    - _UseParticleDissolve: 0
+    - _UsePolarDissolve1: 0
+    - _UsePolarDissolveMask: 0
+    - _UsePolarMainTex: 0
+    - _UsePolarMask1: 0
+    - _UseRaoDong: 0
+    - _UseTexBlend: 0
+    - _UseTexRamp: 0
+    - _UseVertexOffset: 0
+    - _UseVertexOffsetMask: 0
+    - _VertexOffsetMaskScale: 1
+    - _VertexOffsetRGB: 0
+    - _VertexOffsetRotator: 0
+    - _VertexOffsetScale: 0
+    - _VertexOffsetSpeedU: 0
+    - _VertexOffsetSpeedV: 0
+    - _VertexOffsetTillingU: 1
+    - _VertexOffsetTillingV: 1
+    - _ZWrite: 0
+    - __Noise_SpeedV: 0
+    - __dirty: 1
+    - _rongjiezhi: -0.71
+    - _sePolarDissolveMask1: 0
+    m_Colors:
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _Color0: {r: 1, g: 1, b: 1, a: 0}
+    - _DissolveWidthColor: {r: 0, g: 0, b: 0, a: 0}
+    - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+    - _Main2Color: {r: 1, g: 1, b: 1, a: 1}
+    - _MainColor: {r: 0.22679093, g: 0.80832505, b: 1.222365, a: 1}
+    - _TintColor: {r: 1, g: 1, b: 1, a: 1}
+    - _VertexOffsetAxial: {r: 0, g: 0, b: 0, a: 0}
+  m_BuildTextureStacks: []
