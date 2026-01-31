@@ -63,6 +63,10 @@ public class Player : BaseMono
             _skillMgr.Energy = 100;
         }
 
+        if (Input.GetKeyDown(KeyCode.T))
+        {
+            TriggerEvent(EventKey.NpcSwitchMask,Extensions.RandomOne());
+        }
         #endregion
         
         if (_gameManager.CurGameState != GameState.Gameplay && _gameManager.CurGameState != GameState.BeforeGameStart) return;
