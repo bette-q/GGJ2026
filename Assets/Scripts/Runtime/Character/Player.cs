@@ -56,6 +56,15 @@ public class Player : BaseMono
 
     private void Update()
     {
+        #region 测试需要删除
+
+        if (Input.GetKeyDown(KeyCode.R))
+        {
+            _skillMgr.Energy = 100;
+        }
+
+        #endregion
+        
         if (_gameManager.CurGameState != GameState.Gameplay && _gameManager.CurGameState != GameState.BeforeGameStart) return;
         if (_moveAction == null) return;
         var input = _moveAction.ReadValue<Vector2>();

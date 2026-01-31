@@ -52,8 +52,10 @@ public class NPCManager : BaseMono
             GameObject npc;
             if (i < _npcPool.Count)
             {
-                npc = _npcPool[i].gameObject;
+                var npcComp = _npcPool[i];
+                npc = npcComp.gameObject;
                 npc.SetActive(true);
+                npcComp.ResetMovement();
             }
             else
             {

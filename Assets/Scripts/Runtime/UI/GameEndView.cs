@@ -15,8 +15,9 @@ public class GameEndView : BaseMono
 
         _reStartBtn.onClick.AddListener(() =>
         {
-            _gameManager.UIRoot.OpenView<MainView>();
+            _gameManager.UIRoot.OpenView<WaitStartView>();
             _npcManager.Spawn();
+            _gameManager.ChangeState(GameState.BeforeGameStart);
         });
         _quitBtn.onClick.AddListener(() =>
         {
@@ -26,5 +27,11 @@ public class GameEndView : BaseMono
     Application.Quit();
 #endif
         });
+        
+    }
+
+    public void SetData(bool isSuccessP1)
+    {
+        
     }
 }

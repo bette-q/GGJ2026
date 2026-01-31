@@ -7,9 +7,18 @@ public class SkillMgr : BaseMono
     private int _energy;
     private Player _player;
 
-    private float _p1PrimaryLastUseTime = float.MinValue;
     private float _p1SecondaryLastUseTime = float.MinValue;
     private float _p2PrimaryLastUseTime = float.MinValue;
+
+    public int Energy
+    {
+        get => _energy;
+        set
+        {
+            _energy = Mathf.Clamp(value, 0, _gameSetting.maxEnergy);
+            TriggerEvent(EventKey.EnergyChange, _energy);
+        }
+    }
 
     protected override void InitEvent()
     {
@@ -26,8 +35,7 @@ public class SkillMgr : BaseMono
             MaskMatchType.Good => 8,
             _ => 0
         };
-        _energy += energy;
-        _energy = Mathf.Clamp(_energy, 0, _gameSetting.maxEnergy);
+        Energy += energy;
     }
 
     public void SetData(Player player)
@@ -37,9 +45,8 @@ public class SkillMgr : BaseMono
 
     public void ResetData()
     {
-        _energy = 0;
+        Energy = 0;
 
-        _p1PrimaryLastUseTime = float.MinValue;
         _p1SecondaryLastUseTime = float.MinValue;
         _p2PrimaryLastUseTime = float.MinValue;
     }
@@ -78,22 +85,37 @@ public class SkillMgr : BaseMono
         return (res, minDistance);
     }
 
+    /// <summary>
+    /// Lift the mask
+    /// </summary>
     public void OnP1PrimarySkill()
     {
-        if (_energy < _gameSetting.maxEnergy) return;
+        if (Energy < _gameSetting.maxEnergy) return;
 
+        var p2 = _npcManager.Player2;
         var playerPos = _player.transform.position;
-        var player2Distance = Vector3.Distance(playerPos, _npcManager.Player2.transform.position);
+        var player2Distance = Vector3.Distance(playerPos, p2.transform.position);
         var (nearestNpc, npcDistance) = GetNearestNpc();
 
         if (player2Distance <= _gameSetting.p1PrimaryDistance &&
             (nearestNpc == null || player2Distance < npcDistance))
         {
-            Debug.Log("抓到玩家2,游戏结束");
-            //自动释放换位
+            var left = p2.SkillMgr.GetP2PrimaryCd();
+            var count = _npcManager.Scapegoats.Count;
+            if (Time.time - _gameManager.GameStartTime < _gameSetting.p2AutoPrimaryTime && left <= 0 && count > 0)
+            {
+                p2.SkillMgr.OnP2PrimarySkill(true);
+            }
+            else
+            {
+                _gameManager.ChangeState(GameState.GameOver);
+                var view= _gameManager.UIRoot.OpenView<GameEndView>();        
+                view.SetData(true);
+            }
         }
         else if (nearestNpc != null)
         {
+            Debug.Log("抓到NPC");
             nearestNpc.SetScapegoat(false);
         }
         else
@@ -101,30 +123,33 @@ public class SkillMgr : BaseMono
             Debug.Log("抓到空气");
         }
 
-        _energy = 0;
-        _p1PrimaryLastUseTime = Time.time;
+        Energy = 0;
     }
 
+    /// <summary>
+    /// NpcSwitchMask
+    /// </summary>
     public void OnP1SecondarySkill()
     {
         if (IsSkillOnCooldown(_p1SecondaryLastUseTime, _gameSetting.p1SecondaryCd))
         {
             var remaining = GetSkillRemainingCooldown(_p1SecondaryLastUseTime, _gameSetting.p1SecondaryCd);
-            Debug.Log($"P1副技能CD中，剩余: {remaining:F1}秒");
             return;
         }
 
-        TriggerEvent(EventKey.MaskMatchType, Extensions.RandomOne());
+        TriggerEvent(EventKey.NpcSwitchMask, Extensions.RandomOne());
 
         _p1SecondaryLastUseTime = Time.time;
     }
 
-    public void OnP2PrimarySkill()
+    /// <summary>
+    /// Swap positions
+    /// </summary>
+    public void OnP2PrimarySkill(bool convert = false)
     {
         if (IsSkillOnCooldown(_p2PrimaryLastUseTime, _gameSetting.p2AutoPrimaryTime))
         {
             var remaining = GetSkillRemainingCooldown(_p2PrimaryLastUseTime, _gameSetting.p2AutoPrimaryTime);
-            Debug.Log($"P2主技能CD中，剩余: {remaining:F1}秒");
             return;
         }
 
@@ -133,9 +158,14 @@ public class SkillMgr : BaseMono
         var npc = _npcManager.Scapegoats[0];
         (_player.transform.position, npc.transform.position) = (npc.transform.position, _player.transform.position);
         npc.ResetMovement();
+        if (convert)
+        {
+            npc.SetScapegoat(false);
+        }
 
         _p2PrimaryLastUseTime = Time.time;
     }
+
 
     public float GetP1SecondaryCd()
     {
