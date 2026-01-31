@@ -4,6 +4,7 @@ using UnityEngine;
 public sealed class NPCEventListener : BaseMono
 {
     [SerializeField] private float markerLeadMs = 100f;
+    [SerializeField] private float switchLeadMs = 30f;
 
     private NPC _npc;
     private Mask _mask;
@@ -24,27 +25,19 @@ public sealed class NPCEventListener : BaseMono
     {
         if (_npc == null || _mask == null) return;
         if (_npc.IsScapegoat) return;
-        if (obj is not MaskMarkerCoordinator.MaskSwitchPayload payload) return;
+        if (obj is not PlayerMaskType maskType) return;
 
-        var maskType = payload.MaskType;
-        var immediate = payload.Immediate;
         if (_switchRoutine != null)
         {
             StopCoroutine(_switchRoutine);
         }
 
-        _switchRoutine = StartCoroutine(SwitchAfterDelay(maskType, immediate));
+        _switchRoutine = StartCoroutine(SwitchAfterDelay(maskType));
     }
 
-    private IEnumerator SwitchAfterDelay(PlayerMaskType maskType, bool immediate)
+    private IEnumerator SwitchAfterDelay(PlayerMaskType maskType)
     {
-        var delayMs = 0f;
-        if (!immediate)
-        {
-            var minDelayMs = Mathf.Max(0f, markerLeadMs - _gameSetting.goodWindowMs);
-            var maxDelayMs = markerLeadMs + _gameSetting.goodWindowMs;
-            delayMs = Random.Range(minDelayMs, maxDelayMs);
-        }
+        var delayMs = Mathf.Max(0f, markerLeadMs - switchLeadMs);
 
         var delay = delayMs / 1000f;
         if (delay > 0f)

@@ -20,8 +20,8 @@ public class MainView : BaseMono
     {
         _countDown = gameObject.GetChildComponent<TMP_Text>("Timer/TimerText");
         _progressBar = gameObject.GetChildComponent<Image>("ProgressBg/progress");
-        _p1SkillInfo = new SkillInfo(gameObject.GetChildGameObject("P1"));
-        _p2SkillInfo = new SkillInfo(gameObject.GetChildGameObject("P2"));
+        _p1SkillInfo = new SkillInfo(gameObject.GetChildGameObject("P1").GetChildGameObject("Skill"));
+        _p2SkillInfo = new SkillInfo(gameObject.GetChildGameObject("P2").GetChildGameObject("Skill"));
     }
 
     protected override void InitEvent()

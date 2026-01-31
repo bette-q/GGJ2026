@@ -3,12 +3,6 @@ using UnityEngine;
 
 public sealed class MaskMarkerCoordinator : BaseMono
 {
-    public struct MaskSwitchPayload
-    {
-        public PlayerMaskType MaskType;
-        public bool Immediate;
-    }
-
     private const string MaskMarkerPrefix = "Mask";
     private const string BeatMarkerPrefix = "Beat";
 
@@ -56,12 +50,7 @@ public sealed class MaskMarkerCoordinator : BaseMono
 
         var maskType = (PlayerMaskType)nextIndex;
         _gameManager.SetCurrentNpcMaskIndex((int)maskType);
-        var payload = new MaskSwitchPayload
-        {
-            MaskType = maskType,
-            Immediate = useBeatMarkerForTesting
-        };
-        TriggerEvent(EventKey.NpcSwitchMask, payload);
+        TriggerEvent(EventKey.NpcSwitchMask, maskType);
     }
 
     private bool IsTargetMarker(string markerName)
