@@ -62,7 +62,7 @@ public class Mask : BaseMono
         }
     }
 
-    
+
     public void ApplyMask(PlayerMaskType type)
     {
         SetMask(type);
@@ -138,25 +138,26 @@ public class Mask : BaseMono
             _maskAnim.gameObject.SetActive(true);
             var animName = GetMaskAnimName(oldType);
             _maskAnim.Play(animName);
-            StartCoroutine(WaitForMaskAnimComplete(animName));
+            FinishMaskAnim(animName);
+            // StartCoroutine(WaitForMaskAnimComplete(animName));
             //Debug.Log($"播放了动画  {animName}");
         }
     }
 
-    private IEnumerator WaitForMaskAnimComplete(string animName)
-    {
-        var clip = _maskAnim.GetClip(animName);
-        if (clip != null)
-        {
-            yield return new WaitForSeconds(clip.length);
-        }
-
-        _maskAnim.gameObject.SetActive(false);
-        _anim.gameObject.SetActive(true);
-        var isLeft = IsLeft();
-        _left.gameObject.SetActive(isLeft);
-        _right.gameObject.SetActive(!isLeft);
-    }
+    // private IEnumerator WaitForMaskAnimComplete(string animName)
+    // {
+    //     var clip = _maskAnim.GetClip(animName);
+    //     if (clip != null)
+    //     {
+    //         yield return new WaitForSeconds(clip.length);
+    //     }
+    //
+    //     _maskAnim.gameObject.SetActive(false);
+    //     _anim.gameObject.SetActive(true);
+    //     var isLeft = IsLeft();
+    //     _left.gameObject.SetActive(isLeft);
+    //     _right.gameObject.SetActive(!isLeft);
+    // }
 
     private void SetMoveImg()
     {
@@ -164,18 +165,55 @@ public class Mask : BaseMono
         SetImage(_right, _curMaskType, false);
     }
 
+    // public float SetDirection(bool isToLeft)
+    // {
+    //     SetMaskImg(_curMaskType);
+    //     _left.gameObject.SetActive(true);
+    //     _right.gameObject.SetActive(true);
+    //     var anim = isToLeft ? "MoveLeft" : "MoveRight";
+    //     _anim.Play(anim);
+    //     return _anim.GetClip(anim).length;
+    // }
+
     public float SetDirection(bool isToLeft)
     {
         SetMaskImg(_curMaskType);
+
         _left.gameObject.SetActive(true);
         _right.gameObject.SetActive(true);
-        var anim = isToLeft ? "MoveLeft" : "MoveRight";
-        _anim.Play(anim);
-        return _anim.GetClip(anim).length;
+
+        var animName = isToLeft ? "MoveLeft" : "MoveRight";
+        var state = _anim[animName];
+        state.enabled = true;
+        state.time = state.length;
+        _anim.Play(animName);
+        _anim.Sample();
+        _anim.Stop();
+
+        return 0;
     }
 
     public void Reset()
     {
+        var isLeft = IsLeft();
+        _left.gameObject.SetActive(isLeft);
+        _right.gameObject.SetActive(!isLeft);
+    }
+
+    private void FinishMaskAnim(string animName)
+    {
+        var state = _maskAnim[animName];
+        if (state == null) return;
+
+        state.enabled = true;
+        state.time = state.length;
+        _maskAnim.Play(animName);
+        _maskAnim.Sample();
+        _maskAnim.Stop();
+
+        _maskAnim.gameObject.SetActive(false);
+        _anim.gameObject.SetActive(true);
+
         var isLeft = IsLeft();
         _left.gameObject.SetActive(isLeft);
         _right.gameObject.SetActive(!isLeft);

@@ -12,6 +12,7 @@ public class EventKey
 
     public const string NpcSwitchMask = "NpcSwitchMask";
     public const string NpcSwitchMaskRequest = "NpcSwitchMaskRequest";
+    public const string NpcStopMove = "NpcStopMove";
     public const string PlayerSwitchMask1 = "PlayerSwitchMask1";
     public const string PlayerSwitchMask2 = "PlayerSwitchMask2";
     public const string MaskMatchType = "MaskMatchType";

@@ -1252,6 +1252,11 @@ RectTransform:
   m_AnchoredPosition: {x: -5, y: 0}
   m_SizeDelta: {x: -20, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &616878253 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5571131898062464127, guid: b1851bcf6851f0542b9fbb503d89e993, type: 3}
+  m_PrefabInstance: {fileID: 135463501457150633}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &732225207
 GameObject:
   m_ObjectHideFlags: 0
@@ -1997,9 +2002,8 @@ Transform:
   m_LocalScale: {x: 0.927, y: 0.926, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1632578671}
-  - {fileID: 1407820144}
   - {fileID: 976819794}
+  - {fileID: 1773404568}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1040758918
@@ -3811,6 +3815,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6398082995605446901, guid: 951626260f8854249811091b13e6f97f, type: 3}
+      propertyPath: useBeatMarkerForTesting
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4435,6 +4443,18 @@ PrefabInstance:
     - target: {fileID: 1956199659496582902, guid: b1851bcf6851f0542b9fbb503d89e993, type: 3}
       propertyPath: m_Name
       value: DiscoBall
+      objectReference: {fileID: 0}
+    - target: {fileID: 3532935615010304662, guid: b1851bcf6851f0542b9fbb503d89e993, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5096071306220443877, guid: b1851bcf6851f0542b9fbb503d89e993, type: 3}
+      propertyPath: lightMask
+      value: 
+      objectReference: {fileID: 616878253}
+    - target: {fileID: 5571131898062464127, guid: b1851bcf6851f0542b9fbb503d89e993, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6771369379081833118, guid: b1851bcf6851f0542b9fbb503d89e993, type: 3}
       propertyPath: m_LocalPosition.x

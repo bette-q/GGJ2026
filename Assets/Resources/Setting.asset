@@ -13,16 +13,16 @@ MonoBehaviour:
   m_Name: Setting
   m_EditorClassIdentifier: 
   maxEnergy: 100
-  moveSpeed: 5
+  moveSpeed: 2
   npcMinWaitTime: 1
   npcMaxWaitTime: 4
   npcMaxSingleMovementDistance: 5
   npcMinSingleMovementDistance: 1
-  volume: 0.5
+  volume: 0.8440468
   bpm: 160
   perfectWindowMs: 80
   goodWindowMs: 160
-  roundDuration: 120
+  roundDuration: 109
   maxNpcCount: 30
   minNpcCount: 25
   p1SecondaryCd: 26

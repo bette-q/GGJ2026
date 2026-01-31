@@ -12,7 +12,6 @@ public class NPCManager : BaseMono
 
     private Player _player1;
     private Player _player2;
-    private NPC _normalNpc;
 
     public List<NPC> NpcPool => _npcPool;
     public Player Player2 => _player2;
@@ -20,7 +19,6 @@ public class NPCManager : BaseMono
 
     public List<NPC> Scapegoats => _scapegoats;
 
-    public NPC NormalNpc => _normalNpc;
 
 
     protected override void InitComponent()
@@ -78,9 +76,7 @@ public class NPCManager : BaseMono
             npc.SetScapegoat(true);
             _scapegoats.Add(npc);
         }
-
-        _normalNpc = _npcPool[_gameSetting.p2ScapegoatCount + 1];
-
+        
         var playerPrefab = Resources.Load<GameObject>("Prefabs/Player");
         if (_player1 is null)
         {
