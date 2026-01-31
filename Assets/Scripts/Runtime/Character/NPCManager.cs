@@ -40,7 +40,7 @@ public class NPCManager : BaseMono
 
     public void Spawn()
     {
-        var npcPrefab = Resources.Load<GameObject>("NPC");
+        var npcPrefab = Resources.Load<GameObject>("Prefabs/NPC");
         var count = Random.Range(_gameSetting.minNpcCount, _gameSetting.maxNpcCount);
         Debug.Log($"count========{count}");
         _bounds = _moveRange.GetComponent<Collider2D>().bounds;
@@ -81,7 +81,7 @@ public class NPCManager : BaseMono
 
         _normalNpc = _npcPool[_gameSetting.p2ScapegoatCount + 1];
 
-        var playerPrefab = Resources.Load<GameObject>("Player");
+        var playerPrefab = Resources.Load<GameObject>("Prefabs/Player");
         if (_player1 is null)
         {
             var p1 = Instantiate(playerPrefab, _npcRoot);

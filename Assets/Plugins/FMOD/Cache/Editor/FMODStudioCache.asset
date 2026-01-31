@@ -106,7 +106,7 @@ MonoBehaviour:
   - {fileID: 7191691053670088509}
   StringsBanks:
   - {fileID: 5231118246624156228}
-  cacheTime: 639054814448362084
+  cacheTime: 639055096659219033
   cacheVersion: 131635
 --- !u!114 &1370120967026780973
 MonoBehaviour:
@@ -177,7 +177,7 @@ MonoBehaviour:
   Path: Assets/Plugins/Mask Fmod 2/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639054814448362084
+  lastModified: 639055096659219033
   FileSizes:
   - Name: Desktop
     Value: 1000
@@ -197,7 +197,7 @@ MonoBehaviour:
   Path: Assets/Plugins/Mask Fmod 2/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639054814448346873
+  lastModified: 639055096659209024
   FileSizes:
   - Name: Desktop
     Value: 1761824
