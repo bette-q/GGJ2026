@@ -8,25 +8,17 @@ public class NPC : BaseMono
     private float _waitTime;
     private bool _isMoving = false;
     private bool _isScapegoat;
-    private Movement _movement;
-
+    private Mask _mask;
     private bool _isLeft;
+
     public bool IsLeft => _isLeft;
-
     public bool IsScapegoat => _isScapegoat;
-
-
+    
     protected override void InitComponent()
     {
-        _movement = gameObject.GetComponent<Movement>();
+        _mask = gameObject.GetComponent<Mask>();
     }
-
-    protected override void InitEvent()
-    {
-        AddEvent(EventKey.NpcSwitchMask, OnSwitchMask);
-        AddEvent(EventKey.PlayerSwitchMask, OnPlayerSwitchMask);
-    }
-
+    
     protected override void OnInit()
     {
         _isLeft = true;
@@ -37,27 +29,14 @@ public class NPC : BaseMono
         _bounds = bounds;
         _isScapegoat = false;
         StartCoroutine(RandomMove());
+        _mask.SetDirection(_isLeft);
     }
 
     public void SetScapegoat(bool isScapegoat)
     {
         _isScapegoat = isScapegoat;
     }
-
-    private void OnPlayerSwitchMask(object obj)
-    {
-        if (!_isScapegoat) return;
-        var maskName = obj as string;
-        Debug.Log($"信徒切换了面具{maskName}");
-    }
-
-    private void OnSwitchMask(object obj)
-    {
-        if (_isScapegoat) return;
-        var maskName = obj as string;
-        Debug.Log($"NPC切换了面具{maskName}");
-    }
-
+    
     IEnumerator RandomMove()
     {
         while (true)
@@ -72,6 +51,14 @@ public class NPC : BaseMono
             newPos.y = Mathf.Clamp(newPos.y, _bounds.min.y, _bounds.max.y);
             newPos.z = transform.position.z;
             _targetPos = newPos;
+            
+            var nextIsLeft = _targetPos.x < transform.position.x;
+            if (nextIsLeft != _isLeft)
+            {
+                _mask.SetDirection(!nextIsLeft);
+                _isLeft = nextIsLeft;
+            }
+            
             _isMoving = true;
         }
     }

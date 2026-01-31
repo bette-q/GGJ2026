@@ -52,7 +52,12 @@ public static class Extensions
         {
             PlayerMaskType.Mask1 => $"Mask1_{str}",
             PlayerMaskType.Mask2 => $"Mask2_{str}",
-            PlayerMaskType.Mask3 => $"Mask3_{str}"
+            _ => $"Mask3_{str}"
         };
     }
+}
+
+public interface IMask
+{
+    public PlayerMaskType GetMaskType();
 }
