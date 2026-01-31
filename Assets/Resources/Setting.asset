@@ -25,7 +25,7 @@ MonoBehaviour:
   roundDuration: 120
   maxNpcCount: 30
   minNpcCount: 25
-  p1SecondaryCd: 0.1
+  p1SecondaryCd: 26
   p1PrimaryDistance: 5
   p2PrimaryCd: 35
   p2AutoPrimaryTime: 40
