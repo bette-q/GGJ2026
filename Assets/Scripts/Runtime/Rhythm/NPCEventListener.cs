@@ -24,29 +24,36 @@ public sealed class NPCEventListener : BaseMono
     {
         if (_npc == null || _mask == null) return;
         if (_npc.IsScapegoat) return;
-        if (obj is not PlayerMaskType maskType) return;
+        if (obj is not MaskMarkerCoordinator.MaskSwitchPayload payload) return;
 
-        //Debug.Log($"NPC {name} received mask switch: {maskType}");
+        var maskType = payload.MaskType;
+        var immediate = payload.Immediate;
         if (_switchRoutine != null)
         {
             StopCoroutine(_switchRoutine);
         }
 
-        _switchRoutine = StartCoroutine(SwitchAfterDelay(maskType));
+        _switchRoutine = StartCoroutine(SwitchAfterDelay(maskType, immediate));
     }
 
-    private IEnumerator SwitchAfterDelay(PlayerMaskType maskType)
+    private IEnumerator SwitchAfterDelay(PlayerMaskType maskType, bool immediate)
     {
-        var minDelayMs = Mathf.Max(0f, markerLeadMs - _gameSetting.goodWindowMs);
-        var maxDelayMs = markerLeadMs + _gameSetting.goodWindowMs;
-        var delay = Random.Range(minDelayMs, maxDelayMs) / 1000f;
+        var delayMs = 0f;
+        if (!immediate)
+        {
+            var minDelayMs = Mathf.Max(0f, markerLeadMs - _gameSetting.goodWindowMs);
+            var maxDelayMs = markerLeadMs + _gameSetting.goodWindowMs;
+            delayMs = Random.Range(minDelayMs, maxDelayMs);
+        }
+
+        var delay = delayMs / 1000f;
         if (delay > 0f)
         {
             yield return new WaitForSeconds(delay);
         }
 
         _mask.ApplyMask(maskType);
-        //Debug.Log($"NPC {name} applied mask: {maskType} after {delay * 1000f:0}ms");
+        //Debug.Log($"NPC {name} applied mask: {maskType} after {delayMs:0}ms");
         _switchRoutine = null;
     }
 }

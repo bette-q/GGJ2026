@@ -37,6 +37,7 @@ public class GameManager : MonoBehaviour
         else if (CurGameState == GameState.GameOver)
         {
             EventMgr.TriggerEvent(EventKey.GameEnd);
+            FMODManager.Instance?.TransitionToIntro();
         }
     }
 }

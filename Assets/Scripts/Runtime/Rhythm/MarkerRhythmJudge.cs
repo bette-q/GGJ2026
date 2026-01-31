@@ -211,7 +211,7 @@ public sealed class MarkerRhythmJudge : BaseMono
             {
                 ResolveBeat(i);
                 TriggerEvent(EventKey.MaskMatchType, MaskMatchType.Miss);
-                Debug.Log($"AUTO MISS ({_beats[i].TimeMs}ms)");
+                //Debug.Log($"AUTO MISS ({_beats[i].TimeMs}ms)");
             }
         }
     }

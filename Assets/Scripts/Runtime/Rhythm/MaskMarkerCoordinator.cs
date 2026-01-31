@@ -3,7 +3,16 @@ using UnityEngine;
 
 public sealed class MaskMarkerCoordinator : BaseMono
 {
+    public struct MaskSwitchPayload
+    {
+        public PlayerMaskType MaskType;
+        public bool Immediate;
+    }
+
     private const string MaskMarkerPrefix = "Mask";
+    private const string BeatMarkerPrefix = "Beat";
+
+    [SerializeField] private bool useBeatMarkerForTesting = false;
 
     protected override void InitEvent()
     {
@@ -22,12 +31,11 @@ public sealed class MaskMarkerCoordinator : BaseMono
 
     private void OnMarkerHit(string markerName, int positionMs)
     {
-        if (!IsMaskMarker(markerName))
+        if (!IsTargetMarker(markerName))
         {
             return;
         }
 
-        Debug.Log($"Mask marker received: {markerName} @ {positionMs}ms");
         TriggerMaskSwitch();
     }
 
@@ -40,11 +48,15 @@ public sealed class MaskMarkerCoordinator : BaseMono
     {
         var maskType = (PlayerMaskType)UnityEngine.Random.Range(0, 3);
         _gameManager.SetCurrentNpcMaskIndex((int)maskType);
-        TriggerEvent(EventKey.NpcSwitchMask, maskType);
-        Debug.Log($"Mask switch broadcast: {maskType}");
+        var payload = new MaskSwitchPayload
+        {
+            MaskType = maskType,
+            Immediate = useBeatMarkerForTesting
+        };
+        TriggerEvent(EventKey.NpcSwitchMask, payload);
     }
 
-    private static bool IsMaskMarker(string markerName)
+    private bool IsTargetMarker(string markerName)
     {
         if (string.IsNullOrWhiteSpace(markerName))
         {
@@ -52,6 +64,7 @@ public sealed class MaskMarkerCoordinator : BaseMono
         }
 
         var parts = markerName.Split(' ');
-        return string.Equals(parts[0], MaskMarkerPrefix, StringComparison.OrdinalIgnoreCase);
+        var prefix = useBeatMarkerForTesting ? BeatMarkerPrefix : MaskMarkerPrefix;
+        return string.Equals(parts[0], prefix, StringComparison.OrdinalIgnoreCase);
     }
 }

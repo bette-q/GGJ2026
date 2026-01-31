@@ -19,6 +19,7 @@ public class MenuView : BaseMono
         _volume.minValue = 0;
         _startBtn.onClick.AddListener(() =>
         {
+            FMODManager.Instance?.TransitionToIntro();
             var view= _gameManager.UIRoot.OpenView<StoryView>();
             view?.Play();
         });

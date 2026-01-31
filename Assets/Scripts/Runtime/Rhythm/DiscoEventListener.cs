@@ -2,7 +2,9 @@ using UnityEngine;
 
 public sealed class DiscoEventListener : MonoBehaviour
 {
-    [SerializeField] private string beatMarkerName = "beats";
+    [SerializeField] private string beatMarkerName = "Beat";
+    [SerializeField] private GameObject lightMask;
+    private bool _isLightMaskOn;
 
     private void OnEnable()
     {
@@ -26,6 +28,10 @@ public sealed class DiscoEventListener : MonoBehaviour
 
     private void OnBeat(int positionMs)
     {
-        //todo
+        _isLightMaskOn = !_isLightMaskOn;
+        if (lightMask != null)
+        {
+            lightMask.SetActive(_isLightMaskOn);
+        }
     }
 }

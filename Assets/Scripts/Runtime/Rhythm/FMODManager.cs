@@ -114,6 +114,26 @@ public sealed class FMODManager : MonoBehaviour
         return result == FMOD.RESULT.OK;
     }
 
+    public void TransitionToIntro()
+    {
+        SetStage(0);
+    }
+
+    public void TransitionToMainMx()
+    {
+        SetStage(1);
+    }
+
+    private void SetStage(int stageValue)
+    {
+        if (!_isStarted)
+        {
+            return;
+        }
+
+        _instance.setParameterByName("Stage", stageValue);
+    }
+
     [AOT.MonoPInvokeCallback(typeof(EVENT_CALLBACK))]
     private static RESULT OnMarkerCallback(EVENT_CALLBACK_TYPE type, IntPtr eventInstance, IntPtr parameters)
     {

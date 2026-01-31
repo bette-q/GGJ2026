@@ -73,6 +73,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   markerLeadMs: 100
+  useFixedBeatDelayForTesting: 1
+  fixedBeatDelayMs: 100
 --- !u!1 &6655337689978193105
 GameObject:
   m_ObjectHideFlags: 0

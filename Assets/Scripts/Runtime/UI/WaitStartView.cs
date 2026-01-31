@@ -11,6 +11,7 @@ public class WaitStartView : BaseMono
         {
             _gameManager.UIRoot.OpenView<MainView>();
             _gameManager.ChangeState(GameState.Gameplay);
+            FMODManager.Instance?.TransitionToMainMx();
         });
     }
 }
