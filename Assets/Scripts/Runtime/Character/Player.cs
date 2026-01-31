@@ -128,7 +128,7 @@ public class Player : BaseMono
         
         if (delay > 0)
         {
-            yield return new WaitForSeconds(delay);
+            yield return new WaitForSeconds(0);
         }
         
         _canMove = true;
