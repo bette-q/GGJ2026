@@ -137,7 +137,7 @@ public class SkillMgr : BaseMono
             return;
         }
 
-        TriggerEvent(EventKey.NpcSwitchMask, Extensions.RandomOne());
+        TriggerEvent(EventKey.NpcSwitchMaskRequest);
 
         _p1SecondaryLastUseTime = Time.time;
     }

@@ -1,32 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!114 &-8400332097795479819
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/SFX/End
-  m_EditorClassIdentifier: 
-  Path: event:/SFX/End
-  Guid:
-    Data1: 750025121
-    Data2: 1266494720
-    Data3: 1202524315
-    Data4: 1788647297
-  Banks:
-  - {fileID: -1044176824672879408}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 0
 --- !u!114 &-4775515579420603484
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -46,7 +19,7 @@ MonoBehaviour:
     Data3: -438825853
     Data4: 1636883655
   Banks:
-  - {fileID: -1044176824672879408}
+  - {fileID: 7191691053670088509}
   IsStream: 0
   Is3D: 0
   IsOneShot: 1
@@ -80,33 +53,6 @@ MonoBehaviour:
   - Intro
   - Main Mx
   Exists: 1
---- !u!114 &-4547196164985969129
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/SFX/Mask Change Correct
-  m_EditorClassIdentifier: 
-  Path: event:/SFX/Mask Change Correct
-  Guid:
-    Data1: -817374583
-    Data2: 1312212336
-    Data3: -1369533789
-    Data4: 825049629
-  Banks:
-  - {fileID: -1044176824672879408}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 0
 --- !u!114 &-3655615696101825151
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -126,7 +72,7 @@ MonoBehaviour:
     Data3: 818232751
     Data4: -1833272447
   Banks:
-  - {fileID: -1044176824672879408}
+  - {fileID: 7191691053670088509}
   IsStream: 0
   Is3D: 0
   IsOneShot: 1
@@ -134,73 +80,6 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
---- !u!114 &-1971037363205686978
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/SFX/Mask Change Wrong
-  m_EditorClassIdentifier: 
-  Path: event:/SFX/Mask Change Wrong
-  Guid:
-    Data1: 46593501
-    Data2: 1103636806
-    Data3: 485331356
-    Data4: 911076393
-  Banks:
-  - {fileID: -1044176824672879408}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 0
---- !u!114 &-1578548672363600722
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
-  m_Name: bank:/Master.strings.bank
-  m_EditorClassIdentifier: 
-  Path: Assets/Plugins/Mask Fmod/Build/Desktop/Master.strings.bank
-  Name: Master.strings
-  StudioPath: bank:/Master.strings
-  lastModified: 639054080001285966
-  FileSizes:
-  - Name: Desktop
-    Value: 1132
-  Exists: 1
---- !u!114 &-1044176824672879408
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
-  m_Name: bank:/Master.bank
-  m_EditorClassIdentifier: 
-  Path: Assets/Plugins/Mask Fmod/Build/Desktop/Master.bank
-  Name: Master
-  StudioPath: bank:/Master
-  lastModified: 639054080001265382
-  FileSizes:
-  - Name: Desktop
-    Value: 1754368
-  Exists: 1
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -214,23 +93,20 @@ MonoBehaviour:
   m_Name: FMODStudioCache
   m_EditorClassIdentifier: 
   EditorBanks:
-  - {fileID: -1578548672363600722}
-  - {fileID: -1044176824672879408}
+  - {fileID: 5231118246624156228}
+  - {fileID: 7191691053670088509}
   EditorEvents:
   - {fileID: -3655615696101825151}
   - {fileID: -4775515579420603484}
-  - {fileID: -4547196164985969129}
-  - {fileID: -8400332097795479819}
   - {fileID: 4321057029345397152}
-  - {fileID: -1971037363205686978}
   - {fileID: 7537300935729070250}
   - {fileID: 1370120967026780973}
   EditorParameters: []
   MasterBanks:
-  - {fileID: -1044176824672879408}
+  - {fileID: 7191691053670088509}
   StringsBanks:
-  - {fileID: -1578548672363600722}
-  cacheTime: 639054080001285966
+  - {fileID: 5231118246624156228}
+  cacheTime: 639054814448362084
   cacheVersion: 131635
 --- !u!114 &1370120967026780973
 MonoBehaviour:
@@ -251,7 +127,7 @@ MonoBehaviour:
     Data3: -1137980022
     Data4: 2140847264
   Banks:
-  - {fileID: -1044176824672879408}
+  - {fileID: 7191691053670088509}
   IsStream: 0
   Is3D: 0
   IsOneShot: 1
@@ -278,7 +154,7 @@ MonoBehaviour:
     Data3: -1609187406
     Data4: 2127539880
   Banks:
-  - {fileID: -1044176824672879408}
+  - {fileID: 7191691053670088509}
   IsStream: 0
   Is3D: 0
   IsOneShot: 1
@@ -286,6 +162,46 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &5231118246624156228
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Master.strings.bank
+  m_EditorClassIdentifier: 
+  Path: Assets/Plugins/Mask Fmod 2/Build/Desktop/Master.strings.bank
+  Name: Master.strings
+  StudioPath: bank:/Master.strings
+  lastModified: 639054814448362084
+  FileSizes:
+  - Name: Desktop
+    Value: 1000
+  Exists: 1
+--- !u!114 &7191691053670088509
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Master.bank
+  m_EditorClassIdentifier: 
+  Path: Assets/Plugins/Mask Fmod 2/Build/Desktop/Master.bank
+  Name: Master
+  StudioPath: bank:/Master
+  lastModified: 639054814448346873
+  FileSizes:
+  - Name: Desktop
+    Value: 1761824
+  Exists: 1
 --- !u!114 &7537300935729070250
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -305,7 +221,7 @@ MonoBehaviour:
     Data3: 1061382279
     Data4: -1872658212
   Banks:
-  - {fileID: -1044176824672879408}
+  - {fileID: 7191691053670088509}
   IsStream: 1
   Is3D: 0
   IsOneShot: 0
@@ -313,4 +229,4 @@ MonoBehaviour:
   - {fileID: -4552644639334714472}
   MinDistance: 1
   MaxDistance: 20
-  Length: 150160
+  Length: 146160

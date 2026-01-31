@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public sealed class MarkerRhythmJudge : BaseMono
 {
@@ -17,14 +18,26 @@ public sealed class MarkerRhythmJudge : BaseMono
 
     private readonly List<BeatRecord> _beats = new List<BeatRecord>(16);
     private int _pendingEarlyHitTimeMs = -1;
+    private InputSystem_Actions _inputActions;
 
     private void OnEnable()
     {
+        if (_inputActions == null)
+        {
+            _inputActions = new InputSystem_Actions();
+        }
+
+        _inputActions.P1.Enable();
         FMODManager.MarkerHit += OnMarkerHit;
     }
 
     private void OnDisable()
     {
+        if (_inputActions != null)
+        {
+            _inputActions.P1.Disable();
+        }
+
         FMODManager.MarkerHit -= OnMarkerHit;
     }
 
@@ -169,17 +182,17 @@ public sealed class MarkerRhythmJudge : BaseMono
 
     private int GetPressedMaskIndex()
     {
-        if (Input.GetKeyDown(maskKey0))
+        if (_inputActions != null && _inputActions.P1.MaskSwitch1.WasPressedThisFrame())
         {
             return 0;
         }
 
-        if (Input.GetKeyDown(maskKey1))
+        if (_inputActions != null && _inputActions.P1.MaskSwitch2.WasPressedThisFrame())
         {
             return 1;
         }
 
-        if (Input.GetKeyDown(maskKey2))
+        if (_inputActions != null && _inputActions.P1.MaskSwitch3.WasPressedThisFrame())
         {
             return 2;
         }

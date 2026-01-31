@@ -1,50 +1,50 @@
+using System.Collections;
 using UnityEngine;
 
 public sealed class NPCEventListener : BaseMono
 {
-    [SerializeField] private Renderer targetRenderer;
-    [SerializeField] private string beatMarkerName = "beats";
+    [SerializeField] private float markerLeadMs = 100f;
 
-    [SerializeField] private Material[] beatMaterials = new Material[3];
-    //[SerializeField] private GameObject NPC;
+    private NPC _npc;
+    private Mask _mask;
+    private Coroutine _switchRoutine;
 
-    protected override void Awake()
+    protected override void InitComponent()
     {
-        base.Awake();
-        targetRenderer = GetComponent<Renderer>();
+        _npc = GetComponent<NPC>();
+        _mask = GetComponent<Mask>();
     }
 
-    private void OnEnable()
+    protected override void InitEvent()
     {
-        FMODManager.MarkerHit += OnMarkerHit;
+        AddEvent(EventKey.NpcSwitchMask, OnNpcSwitchMask);
     }
 
-    private void OnDisable()
+    private void OnNpcSwitchMask(object obj)
     {
-        FMODManager.MarkerHit -= OnMarkerHit;
-    }
+        if (_npc == null || _mask == null) return;
+        if (_npc.IsScapegoat) return;
+        if (obj is not PlayerMaskType maskType) return;
 
-    private void OnMarkerHit(string markerName, int positionMs)
-    {
-        if (markerName == beatMarkerName)
+        if (_switchRoutine != null)
         {
-            if (targetRenderer == null || beatMaterials == null || beatMaterials.Length == 0)
-            {
-                Debug.LogWarning("Beat received but materials or renderer are not assigned.");
-                return;
-            }
-
-            TriggerEvent(EventKey.NpcSwitchMask,Extensions.RandomOne());
-            
-            var index = Random.Range(0, beatMaterials.Length);
-            var material = beatMaterials[index];
-            if (material != null)
-            {
-                targetRenderer.sharedMaterial = material;
-                Debug.Log("index: " + index);
-            }
-
-            GameManager.Instance.SetCurrentNpcMaskIndex(index);
+            StopCoroutine(_switchRoutine);
         }
+
+        _switchRoutine = StartCoroutine(SwitchAfterDelay(maskType));
+    }
+
+    private IEnumerator SwitchAfterDelay(PlayerMaskType maskType)
+    {
+        var minDelayMs = Mathf.Max(0f, markerLeadMs - _gameSetting.goodWindowMs);
+        var maxDelayMs = markerLeadMs + _gameSetting.goodWindowMs;
+        var delay = Random.Range(minDelayMs, maxDelayMs) / 1000f;
+        if (delay > 0f)
+        {
+            yield return new WaitForSeconds(delay);
+        }
+
+        _mask.ApplyMask(maskType);
+        _switchRoutine = null;
     }
 }
