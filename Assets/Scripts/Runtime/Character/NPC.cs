@@ -34,7 +34,7 @@ public class NPC : BaseMono
         _bounds = bounds;
         _isScapegoat = false;
         StartCoroutine(RandomMove());
-        _mask.SetDirection(_isLeft);
+        _mask.Reset();
     }
 
     public void SetScapegoat(bool isScapegoat)
@@ -87,6 +87,7 @@ public class NPC : BaseMono
     public void ResetMovement()
     {
         _isMoving = false;
+        _mask.Reset();
         StopCoroutine(RandomMove());
         StartCoroutine(RandomMove());
     }

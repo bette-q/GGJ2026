@@ -8,6 +8,8 @@ public class Player : BaseMono
     public bool IsPlayer1 => _isPlayer1;
     public SkillMgr SkillMgr => _skillMgr;
 
+    public bool IsLeft => _isLeft;
+
     private bool _isPlayer1;
     private InputSystem_Actions _inputActions;
     private InputAction _moveAction;
@@ -57,7 +59,7 @@ public class Player : BaseMono
         }
 
         _inputActions.Enable();
-        _mask?.SetDirection(_isLeft);
+        // _mask?.SetDirection(_isLeft);
     }
 
     public void ResetData()
