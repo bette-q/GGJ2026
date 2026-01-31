@@ -113,7 +113,7 @@ public class SkillMgr : BaseMono
             Debug.Log($"P1副技能CD中，剩余: {remaining:F1}秒");
             return;
         }
-        
+
         TriggerEvent(EventKey.MaskMatchType, Extensions.RandomOne());
 
         _p1SecondaryLastUseTime = Time.time;
@@ -134,18 +134,16 @@ public class SkillMgr : BaseMono
         (_player.transform.position, npc.transform.position) = (npc.transform.position, _player.transform.position);
         npc.ResetMovement();
 
-        _p2PrimaryLastUseTime = Time.time; 
+        _p2PrimaryLastUseTime = Time.time;
     }
 
-    public float GetP1SecondaryCooldownProgress()
+    public float GetP1SecondaryCd()
     {
-        var elapsed = Time.time - _p1SecondaryLastUseTime;
-        return Mathf.Clamp01(elapsed / _gameSetting.p1SecondaryCd);
+        return GetSkillRemainingCooldown(_p1SecondaryLastUseTime, _gameSetting.p1SecondaryCd);
     }
 
-    public float GetP2PrimaryCooldownProgress()
+    public float GetP2PrimaryCd()
     {
-        var elapsed = Time.time - _p2PrimaryLastUseTime;
-        return Mathf.Clamp01(elapsed / _gameSetting.p2PrimaryCd);
+        return GetSkillRemainingCooldown(_p2PrimaryLastUseTime, _gameSetting.p2PrimaryCd);
     }
 }

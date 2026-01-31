@@ -7,6 +7,8 @@ public class Player : BaseMono
 {
     public bool IsPlayer1 => _isPlayer1;
 
+    public SkillMgr SkillMgr => _skillMgr;
+
     private bool _isPlayer1;
     private InputSystem_Actions _inputActions;
     private InputAction _moveAction;
