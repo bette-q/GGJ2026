@@ -31,11 +31,16 @@ public class MenuView : BaseMono
     Application.Quit();
 #endif
         });
-        _volume.onValueChanged.AddListener((value) => { _gameSetting.volume = value; });
+        _volume.onValueChanged.AddListener((value) =>
+        {
+            _gameSetting.volume = value;
+            FMODManager.Instance?.SetMasterVolume(value);
+        });
     }
 
     protected override void OnInit()
     {
         _volume.value = Mathf.Clamp(_gameSetting.volume, 0, 1);
+        FMODManager.Instance?.SetMasterVolume(_volume.value);
     }
 }
