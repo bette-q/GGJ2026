@@ -4,9 +4,6 @@ using UnityEngine.InputSystem;
 
 public sealed class MarkerRhythmJudge : BaseMono
 {
-    [SerializeField] private KeyCode maskKey0 = KeyCode.G;
-    [SerializeField] private KeyCode maskKey1 = KeyCode.H;
-    [SerializeField] private KeyCode maskKey2 = KeyCode.J;
     [SerializeField] private string beatMarkerName = "Beat";
     [SerializeField] private int maxCachedBeats = 16;
 

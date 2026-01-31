@@ -42,11 +42,6 @@ public class Mask : BaseMono
 
     protected override void InitEvent()
     {
-        if (_npc != null)
-        {
-            AddEvent(EventKey.NpcSwitchMask, OnSwitchMask);
-        }
-
         AddEvent(EventKey.PlayerSwitchMask, OnPlayerSwitchMask);
     }
 
@@ -58,10 +53,9 @@ public class Mask : BaseMono
         }
     }
 
-    private void OnSwitchMask(object obj)
+    public void ApplyMask(PlayerMaskType type)
     {
-        if (_npc.IsScapegoat) return;
-        SetMask((PlayerMaskType)obj);
+        SetMask(type);
     }
 
     void SetImage(MeshRenderer meshRenderer, PlayerMaskType maskType, bool isLeft)
