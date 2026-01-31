@@ -86,7 +86,7 @@ public class Player : BaseMono
 
             if (Input.GetKeyDown(KeyCode.T))
             {
-                TriggerEvent(EventKey.NpcSwitchMask, Extensions.RandomOne());
+                //TriggerEvent(EventKey.NpcSwitchMask, Extensions.RandomOne());
             }
         }
        

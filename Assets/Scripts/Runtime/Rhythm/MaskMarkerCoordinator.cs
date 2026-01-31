@@ -37,7 +37,7 @@ public sealed class MaskMarkerCoordinator : BaseMono
 
     private void TriggerMaskSwitch()
     {
-        var maskType = Extensions.RandomOne();
+        var maskType = (PlayerMaskType)UnityEngine.Random.Range(0, 3);
         _gameManager.SetCurrentNpcMaskIndex((int)maskType);
         TriggerEvent(EventKey.NpcSwitchMask, maskType);
     }

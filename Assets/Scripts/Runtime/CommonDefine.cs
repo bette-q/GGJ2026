@@ -41,13 +41,13 @@ public enum PlayerMaskType
 
 public static class Extensions
 {
-    public static PlayerMaskType RandomOne()
-    {
-        var curMask = GameManager.NpcManager.NormalNpc.GetMaskType();
-        var values = (PlayerMaskType[])Enum.GetValues(typeof(PlayerMaskType));
-        var availableMasks = values.Where(mask => mask != curMask).ToArray();
-        return availableMasks[UnityEngine.Random.Range(0, availableMasks.Length)];
-    }
+    // public static PlayerMaskType RandomOne()
+    // {
+    //     var curMask = GameManager.NpcManager.NormalNpc.GetMaskType();
+    //     var values = (PlayerMaskType[])Enum.GetValues(typeof(PlayerMaskType));
+    //     var availableMasks = values.Where(mask => mask != curMask).ToArray();
+    //     return availableMasks[UnityEngine.Random.Range(0, availableMasks.Length)];
+    // }
 
 
     public static string GetMaskName(this PlayerMaskType type, bool isLeft)
