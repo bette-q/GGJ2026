@@ -637,6 +637,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1685480386 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7208245429131642823, guid: 93acc7baef7c3ab449feb61aaa20c108, type: 3}
+  m_PrefabInstance: {fileID: 1848459836}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e4c82df3ff68c744aa303ae27ee383f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &1773404568 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6771369379081833118, guid: b1851bcf6851f0542b9fbb503d89e993, type: 3}
@@ -696,7 +707,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6398082995605446901, guid: 951626260f8854249811091b13e6f97f, type: 3}
       propertyPath: useBeatMarkerForTesting
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -845,9 +856,13 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2161588241322552637, guid: 0a1ee80d0376e8f4ca6c294b2d8264eb, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 29.3
+      objectReference: {fileID: 0}
     - target: {fileID: 2196182010473140083, guid: 0a1ee80d0376e8f4ca6c294b2d8264eb, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2695005369277994579, guid: 0a1ee80d0376e8f4ca6c294b2d8264eb, type: 3}
       propertyPath: m_fontSize
@@ -888,6 +903,18 @@ PrefabInstance:
     - target: {fileID: 3085394994250436597, guid: 0a1ee80d0376e8f4ca6c294b2d8264eb, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3110192731937986508, guid: 0a1ee80d0376e8f4ca6c294b2d8264eb, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -7
+      objectReference: {fileID: 0}
+    - target: {fileID: 3249828907042245902, guid: 0a1ee80d0376e8f4ca6c294b2d8264eb, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 250
+      objectReference: {fileID: 0}
+    - target: {fileID: 3249828907042245902, guid: 0a1ee80d0376e8f4ca6c294b2d8264eb, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 80
       objectReference: {fileID: 0}
     - target: {fileID: 3458201849652618657, guid: 0a1ee80d0376e8f4ca6c294b2d8264eb, type: 3}
       propertyPath: m_Pivot.x
@@ -1088,6 +1115,50 @@ PrefabInstance:
     - target: {fileID: 6683476921999381991, guid: 0a1ee80d0376e8f4ca6c294b2d8264eb, type: 3}
       propertyPath: m_Name
       value: UIRoot
+      objectReference: {fileID: 0}
+    - target: {fileID: 7150970434896389669, guid: 0a1ee80d0376e8f4ca6c294b2d8264eb, type: 3}
+      propertyPath: m_fontSize
+      value: 35
+      objectReference: {fileID: 0}
+    - target: {fileID: 7150970434896389669, guid: 0a1ee80d0376e8f4ca6c294b2d8264eb, type: 3}
+      propertyPath: m_margin.z
+      value: 1.6969299
+      objectReference: {fileID: 0}
+    - target: {fileID: 7150970434896389669, guid: 0a1ee80d0376e8f4ca6c294b2d8264eb, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 35
+      objectReference: {fileID: 0}
+    - target: {fileID: 7150970434896389669, guid: 0a1ee80d0376e8f4ca6c294b2d8264eb, type: 3}
+      propertyPath: m_enableAutoSizing
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7155408037493020601, guid: 0a1ee80d0376e8f4ca6c294b2d8264eb, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7155408037493020601, guid: 0a1ee80d0376e8f4ca6c294b2d8264eb, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7155408037493020601, guid: 0a1ee80d0376e8f4ca6c294b2d8264eb, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1685480386}
+    - target: {fileID: 7155408037493020601, guid: 0a1ee80d0376e8f4ca6c294b2d8264eb, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7155408037493020601, guid: 0a1ee80d0376e8f4ca6c294b2d8264eb, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: PlayUISound
+      objectReference: {fileID: 0}
+    - target: {fileID: 7155408037493020601, guid: 0a1ee80d0376e8f4ca6c294b2d8264eb, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: FMODManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7155408037493020601, guid: 0a1ee80d0376e8f4ca6c294b2d8264eb, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

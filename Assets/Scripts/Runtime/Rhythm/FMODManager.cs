@@ -8,6 +8,11 @@ using FMODUnity;
 public sealed class FMODManager : MonoBehaviour
 {
     [SerializeField] private string eventPath = "event:/MX/Music";
+    [Header("SFX")]
+    [SerializeField] private string sfxCatchCorrect = "event:/SFX/Catch Correct";
+    [SerializeField] private string sfxCatchWrong = "event:/SFX/Catch Wrong";
+    [SerializeField] private string sfxMaskChange = "event:/SFX/Mask Change";
+    [SerializeField] private string sfxUi = "event:/SFX/UI";
     [SerializeField] private int startStage = 0;
     [SerializeField] private int startTimeMs = 0;
 
@@ -100,6 +105,10 @@ public sealed class FMODManager : MonoBehaviour
     private void HandleMarker(string markerName, int positionMs)
     {
         MarkerHit?.Invoke(markerName, positionMs);
+        if (markerName == "Stage 2")
+        {
+            EventMgr.TriggerEvent(EventKey.ChangeMusicTempo);
+        }
     }
 
     public bool TryGetTimelinePositionMs(out int positionMs)
@@ -132,6 +141,43 @@ public sealed class FMODManager : MonoBehaviour
         }
 
         _instance.setParameterByName("Stage", stageValue);
+    }
+
+    public void PlayCatchCorrectSound()
+    {
+        PlaySfx(sfxCatchCorrect);
+    }
+
+    public void PlayCatchWrongSound()
+    {
+        PlaySfx(sfxCatchWrong);
+    }
+
+    public void PlayMaskChangeSound()
+    {
+        PlaySfx(sfxMaskChange);
+    }
+
+    public void PlayUISound()
+    {
+        PlaySfx(sfxUi);
+    }
+
+    private static void PlaySfx(string sfxEventPath)
+    {
+        if (string.IsNullOrWhiteSpace(sfxEventPath))
+        {
+            return;
+        }
+
+        RuntimeManager.PlayOneShot(sfxEventPath);
+    }
+
+    public void SetMasterVolume(float volume)
+    {
+        var clamped = Mathf.Clamp01(volume);
+        var bus = RuntimeManager.GetBus("bus:/");
+        bus.setVolume(clamped);
     }
 
     [AOT.MonoPInvokeCallback(typeof(EVENT_CALLBACK))]

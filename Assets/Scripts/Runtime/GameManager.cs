@@ -40,12 +40,14 @@ public class GameManager : MonoBehaviour
         CurGameState = newState;
         if (CurGameState == GameState.Gameplay)
         {
+            FMODManager.Instance?.SetMasterVolume(GameSettings.GameSetting.volume);
             EventMgr.TriggerEvent(EventKey.GameStart);
         }
         else if (CurGameState == GameState.GameOver)
         {
-            EventMgr.TriggerEvent(EventKey.GameEnd);
             FMODManager.Instance?.TransitionToIntro();
+            EventMgr.TriggerEvent(EventKey.GameEnd);
+            
         }
     }
 }
