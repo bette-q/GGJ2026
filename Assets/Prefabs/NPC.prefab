@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 4383555701685478138}
   - component: {fileID: 6067247633186742894}
   - component: {fileID: 7974116192552469312}
+  - component: {fileID: 5521705048185882650}
   m_Layer: 0
   m_Name: NPC
   m_TagString: Untagged
@@ -59,6 +60,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b83e2b6ef114374bad7a6a3bc3853b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &5521705048185882650
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5868226957654298269}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c0ced9c6c388134d937ddad14b81c60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  markerLeadMs: 100
 --- !u!1 &6655337689978193105
 GameObject:
   m_ObjectHideFlags: 0
