@@ -14,7 +14,7 @@ public class MainView : BaseMono
 
     protected override void InitComponent()
     {
-        _countDown = gameObject.GetChildComponent<TMP_Text>("CountDown");
+        _countDown = gameObject.GetChildComponent<TMP_Text>("Timer/TimerText");
     }
 
     protected override void InitEvent()

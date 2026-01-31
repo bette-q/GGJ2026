@@ -34,7 +34,7 @@ public sealed class NPCEventListener : BaseMono
                 return;
             }
 
-            TriggerEvent(EventKey.NpcSwitchMask,markerName);
+            TriggerEvent(EventKey.NpcSwitchMask,Extensions.RandomOne());
             
             var index = Random.Range(0, beatMaterials.Length);
             var material = beatMaterials[index];

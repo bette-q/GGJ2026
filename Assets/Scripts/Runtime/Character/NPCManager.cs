@@ -27,13 +27,7 @@ public class NPCManager : BaseMono
         _moveRange = GameObject.Find("MovementRange").transform;
         DontDestroyOnLoad(_npcRoot);
     }
-
-    protected override void OnInit()
-    {
-        base.OnInit();
-        Spawn();
-    }
-
+    
     private Vector3 GetRandomPosition()
     {
         var randomX = Random.Range(_bounds.min.x, _bounds.max.x);

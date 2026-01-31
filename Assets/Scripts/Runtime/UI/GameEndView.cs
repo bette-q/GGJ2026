@@ -13,7 +13,11 @@ public class GameEndView : BaseMono
         _reStartBtn = gameObject.GetChildComponent<Button>("ReStartBtn");
         _quitBtn = gameObject.GetChildComponent<Button>("QuitBtn");
 
-        _reStartBtn.onClick.AddListener(() => { _gameManager.UIRoot.OpenView(nameof(MainView)); });
+        _reStartBtn.onClick.AddListener(() =>
+        {
+            _gameManager.UIRoot.OpenView<MainView>();
+            _npcManager.Spawn();
+        });
         _quitBtn.onClick.AddListener(() =>
         {
 #if UNITY_EDITOR

@@ -113,9 +113,8 @@ public class SkillMgr : BaseMono
             Debug.Log($"P1副技能CD中，剩余: {remaining:F1}秒");
             return;
         }
-
-        var maskName = "随机面具名字";
-        TriggerEvent(EventKey.MaskMatchType, maskName);
+        
+        TriggerEvent(EventKey.MaskMatchType, Extensions.RandomOne());
 
         _p1SecondaryLastUseTime = Time.time;
     }
