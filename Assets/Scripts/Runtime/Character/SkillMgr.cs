@@ -22,6 +22,7 @@ public class SkillMgr : BaseMono
         }
     }
 
+
     protected override void InitEvent()
     {
         AddEvent(EventKey.MaskMatchType, OnMaskMatch);
@@ -104,7 +105,7 @@ public class SkillMgr : BaseMono
         var playerPos = _player.transform.position;
         var player2Distance = Vector3.Distance(playerPos, p2.transform.position);
         var (nearestNpc, npcDistance) = GetNearestNpc();
-
+        var finalNpc = nearestNpc;
         if (player2Distance <= _gameSetting.p1PrimaryDistance &&
             (nearestNpc == null || player2Distance < npcDistance))
         {
@@ -112,7 +113,8 @@ public class SkillMgr : BaseMono
             var count = _npcManager.Scapegoats.Count;
             if (Time.time - _gameManager.GameStartTime < _gameSetting.p2AutoPrimaryTime && left <= 0 && count > 0)
             {
-                p2.SkillMgr.OnP2PrimarySkill(true);
+                finalNpc= p2.SkillMgr.OnP2PrimarySkill(true);
+                finalNpc.Mask.BeCaught();
             }
             else
             {
@@ -123,17 +125,23 @@ public class SkillMgr : BaseMono
         }
         else if (nearestNpc != null)
         {
-            Debug.Log("抓到NPC");
             nearestNpc.SetScapegoat(false);
+            nearestNpc.Mask.BeCaught();
         }
         else
         {
-            Debug.Log("抓到空气");
+            finalNpc = null;
         }
 
+        _player.Catch(finalNpc);
         Energy = 0;
     }
 
+    public void CatchEnd()
+    {
+        
+    }
+    
     /// <summary>
     /// NpcSwitchMask
     /// </summary>
@@ -167,15 +175,15 @@ public class SkillMgr : BaseMono
     /// <summary>
     /// Swap positions
     /// </summary>
-    public void OnP2PrimarySkill(bool convert = false)
+    public NPC OnP2PrimarySkill(bool convert = false)
     {
         if (IsSkillOnCooldown(_p2PrimaryLastUseTime, _gameSetting.p2AutoPrimaryTime))
         {
             var remaining = GetSkillRemainingCooldown(_p2PrimaryLastUseTime, _gameSetting.p2AutoPrimaryTime);
-            return;
+            return null;
         }
 
-        if (_npcManager.Scapegoats.Count == 0) return;
+        if (_npcManager.Scapegoats.Count == 0) return null;
 
         var npc = _npcManager.Scapegoats[0];
         (_player.transform.position, npc.transform.position) = (npc.transform.position, _player.transform.position);
@@ -186,6 +194,7 @@ public class SkillMgr : BaseMono
         }
 
         _p2PrimaryLastUseTime = Time.time;
+        return npc;
     }
 
     public float GetP1SecondaryCd()

@@ -29,6 +29,8 @@ public class GameSetting : ScriptableObject
     public float p2PrimaryCd = 35f;
     public int p2AutoPrimaryTime = 40;
     public int p2ScapegoatCount = 2;
+    
+    [Header("Catch")]public float catchWaitTime = 2f;
 }
 
 

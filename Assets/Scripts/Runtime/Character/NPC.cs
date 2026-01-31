@@ -12,10 +12,12 @@ public class NPC : BaseMono
     private bool _isLeft;
 
     private bool _isStopped;
+    private bool _isCaught;
     private Coroutine _randomMoveCoroutine;
 
     public bool IsLeft => _isLeft;
     public bool IsScapegoat => _isScapegoat;
+    public Mask Mask => _mask;
 
     protected override void InitComponent()
     {
@@ -50,6 +52,7 @@ public class NPC : BaseMono
         _bounds = bounds;
         _isScapegoat = false;
         _isStopped = false;
+        _isCaught = false;
         _mask.Reset();
 
         if (_randomMoveCoroutine != null)
@@ -65,6 +68,17 @@ public class NPC : BaseMono
         _isScapegoat = isScapegoat;
     }
 
+    public void StopMoveByCatch()
+    {
+        _isCaught = true;
+        _isMoving = false;
+    }
+
+    public void ResumeMove()
+    {
+        _isCaught = false;
+    }
+
     IEnumerator RandomMove()
     {
         while (true)
@@ -74,7 +88,7 @@ public class NPC : BaseMono
 
             while (elapsedWaitTime < _waitTime)
             {
-                if (!_isStopped)
+                if (!_isStopped && !_isCaught)
                 {
                     elapsedWaitTime += Time.deltaTime;
                 }
@@ -119,7 +133,7 @@ public class NPC : BaseMono
                 var elapsedDelay = 0f;
                 while (elapsedDelay < delay)
                 {
-                    if (!_isStopped)
+                    if (!_isStopped && !_isCaught)
                     {
                         elapsedDelay += Time.deltaTime;
                     }
@@ -128,7 +142,7 @@ public class NPC : BaseMono
                 }
             }
 
-            if (!_isStopped)
+            if (!_isStopped && !_isCaught)
             {
                 _isMoving = true;
             }
@@ -137,7 +151,7 @@ public class NPC : BaseMono
 
     void Update()
     {
-        if (!_isMoving || _isStopped) return;
+        if (!_isMoving || _isStopped || _isCaught) return;
 
         transform.position =
             Vector3.MoveTowards(transform.position, _targetPos, _gameSetting.moveSpeed * Time.deltaTime);
@@ -152,6 +166,7 @@ public class NPC : BaseMono
     {
         _isMoving = false;
         _isStopped = false;
+        _isCaught = false;
         _mask.Reset();
 
         if (_randomMoveCoroutine != null)

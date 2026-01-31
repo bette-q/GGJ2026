@@ -7,7 +7,6 @@ public class Player : BaseMono
 {
     public bool IsPlayer1 => _isPlayer1;
     public SkillMgr SkillMgr => _skillMgr;
-
     public bool IsLeft => _isLeft;
 
     private bool _isPlayer1;
@@ -18,7 +17,14 @@ public class Player : BaseMono
     private bool _isLeft;
     private Vector3 _lastPosition;
     private bool _canMove = true;
+    private bool _isCatching = false;
     private Coroutine _directionSwitchCoroutine;
+
+    private GameObject _catch;
+    private SpriteRenderer _maskSp;
+    private GameObject _over;
+
+    private Coroutine _catchCoroutine;
 
     protected override void InitComponent()
     {
@@ -26,6 +32,12 @@ public class Player : BaseMono
         _skillMgr = gameObject.AddComponent<SkillMgr>();
         _skillMgr.SetData(this);
         _mask = gameObject.GetComponent<Mask>();
+
+        _catch = gameObject.GetChildGameObject("Catch");
+        _maskSp = gameObject.GetChildComponent<SpriteRenderer>("Catch/Mask");
+        _over = gameObject.GetChildGameObject("Catch/Over");
+
+        _catch.SetActive(false);
     }
 
     protected override void OnInit()
@@ -65,11 +77,58 @@ public class Player : BaseMono
     {
         _skillMgr.ResetData();
         _canMove = true;
+        _isCatching = false;
+
         if (_directionSwitchCoroutine != null)
         {
             StopCoroutine(_directionSwitchCoroutine);
             _directionSwitchCoroutine = null;
         }
+
+        if (_catchCoroutine != null)
+        {
+            StopCoroutine(_catchCoroutine);
+            _catchCoroutine = null;
+        }
+    }
+
+    public void Catch(NPC target)
+    {
+        if (!IsPlayer1) return;
+
+        if (_catchCoroutine != null)
+        {
+            StopCoroutine(_catchCoroutine);
+        }
+
+        _isCatching = true;
+        _mask.MoveRole(false);
+        _catch.SetActive(true);
+        _over.SetActive(false);
+        _maskSp.gameObject.SetActive(true);
+
+        if (target != null)
+        {
+            var targetX = target.transform.position.x;
+            var playerX = transform.position.x;
+            var shouldFlip = targetX > playerX;
+            _maskSp.flipX = shouldFlip;
+        }
+
+        _catchCoroutine = StartCoroutine(CatchRoutine());
+    }
+
+    private IEnumerator CatchRoutine()
+    {
+        yield return new WaitForSeconds(_gameSetting.catchWaitTime);
+
+        _over.SetActive(true);
+        _maskSp.gameObject.SetActive(false);
+        _catch.SetActive(false);
+
+        _isCatching = false;
+        _catchCoroutine = null;
+        _mask.MoveRole(true);
     }
 
     private void Update()
@@ -88,48 +147,49 @@ public class Player : BaseMono
                 //TriggerEvent(EventKey.NpcSwitchMask, Extensions.RandomOne());
             }
         }
-       
 
         #endregion
 
-        if (_gameManager.CurGameState != GameState.Gameplay && _gameManager.CurGameState != GameState.BeforeGameStart) return;
-        if (_moveAction == null || !_canMove) return;
-        
+        if (_gameManager.CurGameState != GameState.Gameplay &&
+            _gameManager.CurGameState != GameState.BeforeGameStart) return;
+        if (_moveAction == null || !_canMove || _isCatching) return;
+
         var input = _moveAction.ReadValue<Vector2>();
         if (input != Vector2.zero)
         {
             transform.position += new Vector3(input.x, input.y, 0) * (_gameSetting.moveSpeed * Time.deltaTime);
-            
+
             if (input.x != 0)
             {
                 var nextIsLeft = input.x < 0;
-                
+
                 if (nextIsLeft != _isLeft)
                 {
                     if (_directionSwitchCoroutine != null)
                     {
                         StopCoroutine(_directionSwitchCoroutine);
                     }
+
                     _directionSwitchCoroutine = StartCoroutine(HandleDirectionSwitch(nextIsLeft));
                 }
             }
-            
+
             _lastPosition = transform.position;
         }
     }
-    
+
     private IEnumerator HandleDirectionSwitch(bool nextIsLeft)
     {
         _canMove = false;
-        
+
         var delay = _mask?.SetDirection(nextIsLeft) ?? 0f;
         _isLeft = nextIsLeft;
-        
+
         if (delay > 0)
         {
-            yield return new WaitForSeconds(0);
+            yield return new WaitForSeconds(delay);
         }
-        
+
         _canMove = true;
         _directionSwitchCoroutine = null;
     }
@@ -201,6 +261,11 @@ public class Player : BaseMono
             }
 
             _inputActions.Disable();
+        }
+
+        if (_catchCoroutine != null)
+        {
+            StopCoroutine(_catchCoroutine);
         }
 
         base.OnDestroy();

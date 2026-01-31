@@ -14,9 +14,13 @@ public class Mask : BaseMono
     private MeshRenderer _maskRenderer2;
     private MeshRenderer _maskRenderer3;
 
+    private GameObject _catch;
+
     private NPC _npc;
     private Player _player;
     private PlayerMaskType _curMaskType;
+
+    private Coroutine _catchCoroutine;
 
     public PlayerMaskType CurMaskType => _curMaskType;
 
@@ -31,12 +35,15 @@ public class Mask : BaseMono
         _maskRenderer2 = gameObject.GetChildComponent<MeshRenderer>("Mask/人物2");
         _maskRenderer3 = gameObject.GetChildComponent<MeshRenderer>("Mask/人物3");
 
+        _catch = gameObject.GetChildGameObject("Catch");
+
         _npc = gameObject.GetComponent<NPC>();
         _player = gameObject.GetComponent<Player>();
         SetMask(PlayerMaskType.Mask1);
 
         _maskAnim.gameObject.SetActive(false);
         _anim.gameObject.SetActive(true);
+        _catch.SetActive(false);
     }
 
 
@@ -217,5 +224,51 @@ public class Mask : BaseMono
         var isLeft = IsLeft();
         _left.gameObject.SetActive(isLeft);
         _right.gameObject.SetActive(!isLeft);
+    }
+
+
+    public void BeCaught()
+    {
+        if (_catchCoroutine != null)
+        {
+            StopCoroutine(_catchCoroutine);
+            _catchCoroutine = null;
+        }
+
+        MoveRole(false);
+        _catch.SetActive(true);
+        _npc?.StopMoveByCatch();
+        _catchCoroutine = StartCoroutine(CatchRoutine());
+    }
+
+    private IEnumerator CatchRoutine()
+    {
+        yield return new WaitForSeconds(_gameSetting.catchWaitTime);
+        ReleaseCatch();
+    }
+
+    public void MoveRole(bool isReset)
+    {
+        var pos = isReset ? Vector3.zero : new Vector3(99999, 99999, 99999);
+        _anim.transform.localPosition = pos;
+        _maskAnim.transform.localPosition = pos;
+    }
+
+    private void ReleaseCatch()
+    {
+        _catch.SetActive(false);
+        MoveRole(true);
+        _npc?.ResumeMove();
+        _catchCoroutine = null;
+    }
+
+    protected override void OnDestroy()
+    {
+        if (_catchCoroutine != null)
+        {
+            StopCoroutine(_catchCoroutine);
+        }
+
+        base.OnDestroy();
     }
 }
