@@ -74,7 +74,6 @@ public class NPCManager : BaseMono
             var npc = _npcPool[i];
             npc.SetScapegoat(true);
             _scapegoats.Add(npc);
-            npc.GetComponent<SpriteRenderer>().color = Color.red;
         }
 
         var playerPrefab = Resources.Load<GameObject>("Player");

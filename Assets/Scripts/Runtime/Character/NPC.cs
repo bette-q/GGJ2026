@@ -8,8 +8,29 @@ public class NPC : BaseMono
     private float _waitTime;
     private bool _isMoving = false;
     private bool _isScapegoat;
+    private Movement _movement;
+
+    private bool _isLeft;
+    public bool IsLeft => _isLeft;
 
     public bool IsScapegoat => _isScapegoat;
+
+
+    protected override void InitComponent()
+    {
+        _movement = gameObject.GetComponent<Movement>();
+    }
+
+    protected override void InitEvent()
+    {
+        AddEvent(EventKey.NpcSwitchMask, OnSwitchMask);
+        AddEvent(EventKey.PlayerSwitchMask, OnPlayerSwitchMask);
+    }
+
+    protected override void OnInit()
+    {
+        _isLeft = true;
+    }
 
     public void SetData(Bounds bounds)
     {
@@ -21,13 +42,6 @@ public class NPC : BaseMono
     public void SetScapegoat(bool isScapegoat)
     {
         _isScapegoat = isScapegoat;
-    }
-
-
-    protected override void InitEvent()
-    {
-        AddEvent(EventKey.NpcSwitchMask, OnSwitchMask);
-        AddEvent(EventKey.PlayerSwitchMask, OnPlayerSwitchMask);
     }
 
     private void OnPlayerSwitchMask(object obj)
