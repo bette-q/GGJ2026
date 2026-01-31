@@ -26,6 +26,7 @@ public sealed class NPCEventListener : BaseMono
         if (_npc.IsScapegoat) return;
         if (obj is not PlayerMaskType maskType) return;
 
+        //Debug.Log($"NPC {name} received mask switch: {maskType}");
         if (_switchRoutine != null)
         {
             StopCoroutine(_switchRoutine);
@@ -45,6 +46,7 @@ public sealed class NPCEventListener : BaseMono
         }
 
         _mask.ApplyMask(maskType);
+        //Debug.Log($"NPC {name} applied mask: {maskType} after {delay * 1000f:0}ms");
         _switchRoutine = null;
     }
 }

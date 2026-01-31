@@ -27,6 +27,7 @@ public sealed class MaskMarkerCoordinator : BaseMono
             return;
         }
 
+        Debug.Log($"Mask marker received: {markerName} @ {positionMs}ms");
         TriggerMaskSwitch();
     }
 
@@ -40,6 +41,7 @@ public sealed class MaskMarkerCoordinator : BaseMono
         var maskType = (PlayerMaskType)UnityEngine.Random.Range(0, 3);
         _gameManager.SetCurrentNpcMaskIndex((int)maskType);
         TriggerEvent(EventKey.NpcSwitchMask, maskType);
+        Debug.Log($"Mask switch broadcast: {maskType}");
     }
 
     private static bool IsMaskMarker(string markerName)

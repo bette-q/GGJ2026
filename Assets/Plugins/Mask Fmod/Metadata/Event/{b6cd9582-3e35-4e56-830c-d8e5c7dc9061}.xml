@@ -5,7 +5,7 @@
 			<value>Catch Wrong</value>
 		</property>
 		<property name="outputFormat">
-			<value>0</value>
+			<value>1</value>
 		</property>
 		<relationship name="folder">
 			<destination>{84bf97c5-8ac3-4d42-9421-8594213c853b}</destination>
@@ -84,7 +84,7 @@
 	</object>
 	<object class="MultiSound" id="{59dedba3-dde7-4126-8b75-0fb20f1766ca}">
 		<relationship name="sounds">
-			<destination>{65789f16-d0eb-471c-8f61-2e568b4b0787}</destination>
+			<destination>{15a5b8ff-abf5-4253-9c49-6215bde1a853}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusEffectChain" id="{ff5c525a-15af-49bf-9254-645ba0166b98}">
@@ -99,7 +99,11 @@
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{e9c1770a-86cb-4156-a41f-adb07268584f}" />
-	<object class="SingleSound" id="{65789f16-d0eb-471c-8f61-2e568b4b0787}" />
+	<object class="SingleSound" id="{15a5b8ff-abf5-4253-9c49-6215bde1a853}">
+		<relationship name="audioFile">
+			<destination>{f2b857c0-4bd4-416d-9c58-0d1d0cbef978}</destination>
+		</relationship>
+	</object>
 	<object class="MixerBusFader" id="{53a21e91-77b6-44ad-a4a2-9237f0aec503}" />
 	<object class="MixerBusFader" id="{0b8e829f-0e87-43d8-b74a-b8d0f517f82d}" />
 </objects>

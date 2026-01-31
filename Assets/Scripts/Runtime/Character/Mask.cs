@@ -129,7 +129,7 @@ public class Mask : BaseMono
             var animName = GetMaskAnimName(oldType);
             _maskAnim.Play(animName);
             StartCoroutine(WaitForMaskAnimComplete(animName));
-            Debug.Log($"播放了动画  {animName}");
+            //Debug.Log($"播放了动画  {animName}");
         }
     }
 

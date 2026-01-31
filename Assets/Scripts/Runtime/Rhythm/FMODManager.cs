@@ -30,7 +30,15 @@ public sealed class FMODManager : MonoBehaviour
         }
 
         Instance = this;
+    }
 
+    private void Start()
+    {
+        StartInstance();
+    }
+
+    private void StartInstance()
+    {
         if (_isStarted)
         {
             return;
