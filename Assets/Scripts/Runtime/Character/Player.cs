@@ -8,6 +8,7 @@ public class Player : BaseMono
     public bool IsPlayer1 => _isPlayer1;
     public SkillMgr SkillMgr => _skillMgr;
     public bool IsLeft => _isLeft;
+    public bool IsCaught => _isCaught;
 
     private bool _isPlayer1;
     private InputSystem_Actions _inputActions;
@@ -18,6 +19,7 @@ public class Player : BaseMono
     private Vector3 _lastPosition;
     private bool _canMove = true;
     private bool _isCatching = false;
+    private bool _isCaught = false;
     private Coroutine _directionSwitchCoroutine;
 
     private GameObject _catch;
@@ -25,6 +27,7 @@ public class Player : BaseMono
     private GameObject _over;
 
     private Coroutine _catchCoroutine;
+    private Coroutine _beCaughtCoroutine;
 
     protected override void InitComponent()
     {
@@ -44,6 +47,7 @@ public class Player : BaseMono
     {
         _isLeft = true;
         _lastPosition = transform.position;
+        _isCaught = false;
     }
 
     public void SetData(bool isPlayer1)
@@ -78,6 +82,8 @@ public class Player : BaseMono
         _skillMgr.ResetData();
         _canMove = true;
         _isCatching = false;
+        _isCaught = false;
+        _catch.SetActive(false);
 
         if (_directionSwitchCoroutine != null)
         {
@@ -90,9 +96,15 @@ public class Player : BaseMono
             StopCoroutine(_catchCoroutine);
             _catchCoroutine = null;
         }
+
+        if (_beCaughtCoroutine != null)
+        {
+            StopCoroutine(_beCaughtCoroutine);
+            _beCaughtCoroutine = null;
+        }
     }
 
-    public void Catch(NPC target)
+    public void Catch(float? positionX = null)
     {
         if (!IsPlayer1) return;
 
@@ -107,15 +119,47 @@ public class Player : BaseMono
         _over.SetActive(false);
         _maskSp.gameObject.SetActive(true);
 
-        if (target != null)
+        if (positionX != null)
         {
-            var targetX = target.transform.position.x;
             var playerX = transform.position.x;
-            var shouldFlip = targetX > playerX;
+            var shouldFlip = positionX > playerX;
             _maskSp.flipX = shouldFlip;
         }
 
         _catchCoroutine = StartCoroutine(CatchRoutine());
+    }
+
+    public void BeCaught()
+    {
+        if (_isPlayer1) return;
+        if (_isCaught) return;
+        if (_beCaughtCoroutine != null)
+        {
+            StopCoroutine(_beCaughtCoroutine);
+        }
+
+        _maskSp.gameObject.SetActive(false);
+        _over.SetActive(true);
+        _catch.SetActive(true);
+        _mask.MoveRole(false);
+        _beCaughtCoroutine = StartCoroutine(BeCaughtRoutine());
+    }
+
+    private IEnumerator BeCaughtRoutine()
+    {
+        _isCaught = true;
+        _canMove = false;
+        _mask.MoveRole(true);
+        yield return new WaitForSeconds(_gameSetting.catchWaitTime);
+        _beCaughtCoroutine = null;
+        SetGameEnd();
+    }
+
+    private void SetGameEnd()
+    {
+        _gameManager.ChangeState(GameState.GameOver);
+        var view = _gameManager.UIRoot.OpenView<GameEndView>();
+        view.SetData(true);
     }
 
     private IEnumerator CatchRoutine()
@@ -152,7 +196,8 @@ public class Player : BaseMono
 
         if (_gameManager.CurGameState != GameState.Gameplay &&
             _gameManager.CurGameState != GameState.BeforeGameStart) return;
-        if (_moveAction == null || !_canMove || _isCatching) return;
+
+        if (_moveAction == null || !_canMove || _isCatching || _isCaught) return;
 
         var input = _moveAction.ReadValue<Vector2>();
         if (input != Vector2.zero)
@@ -196,6 +241,8 @@ public class Player : BaseMono
 
     private void SwitchMask(PlayerMaskType maskType)
     {
+        if (_isCaught) return;
+
         var key = _isPlayer1 ? EventKey.PlayerSwitchMask1 : EventKey.PlayerSwitchMask2;
         TriggerEvent(key, maskType);
     }
@@ -221,6 +268,8 @@ public class Player : BaseMono
     private void OnSkillPrimary(InputAction.CallbackContext context)
     {
         if (_gameManager.CurGameState != GameState.Gameplay) return;
+        if (_isCaught) return;
+
         if (_isPlayer1)
         {
             _skillMgr.OnP1PrimarySkill();
@@ -234,6 +283,8 @@ public class Player : BaseMono
     private void OnSkillSecondary(InputAction.CallbackContext context)
     {
         if (_gameManager.CurGameState != GameState.Gameplay) return;
+        if (_isCaught) return;
+
         if (_isPlayer1)
         {
             _skillMgr.OnP1SecondarySkill();
@@ -266,6 +317,11 @@ public class Player : BaseMono
         if (_catchCoroutine != null)
         {
             StopCoroutine(_catchCoroutine);
+        }
+
+        if (_beCaughtCoroutine != null)
+        {
+            StopCoroutine(_beCaughtCoroutine);
         }
 
         base.OnDestroy();

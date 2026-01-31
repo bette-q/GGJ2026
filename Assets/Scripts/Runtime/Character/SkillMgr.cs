@@ -105,7 +105,6 @@ public class SkillMgr : BaseMono
         var playerPos = _player.transform.position;
         var player2Distance = Vector3.Distance(playerPos, p2.transform.position);
         var (nearestNpc, npcDistance) = GetNearestNpc();
-        var finalNpc = nearestNpc;
         if (player2Distance <= _gameSetting.p1PrimaryDistance &&
             (nearestNpc == null || player2Distance < npcDistance))
         {
@@ -113,35 +112,34 @@ public class SkillMgr : BaseMono
             var count = _npcManager.Scapegoats.Count;
             if (Time.time - _gameManager.GameStartTime < _gameSetting.p2AutoPrimaryTime && left <= 0 && count > 0)
             {
-                finalNpc= p2.SkillMgr.OnP2PrimarySkill(true);
-                finalNpc.Mask.BeCaught();
+                var npc = p2.SkillMgr.OnP2PrimarySkill(true);
+                npc.Mask.BeCaught();
+                _player.Catch(npc.transform.position.x);
             }
             else
             {
-                _gameManager.ChangeState(GameState.GameOver);
-                var view = _gameManager.UIRoot.OpenView<GameEndView>();
-                view.SetData(true);
+                p2.BeCaught();
+                _player.Catch(p2.transform.position.x);
             }
         }
         else if (nearestNpc != null)
         {
             nearestNpc.SetScapegoat(false);
             nearestNpc.Mask.BeCaught();
+            _player.Catch(nearestNpc?.transform.position.x);
         }
         else
         {
-            finalNpc = null;
+            _player.Catch(null);
         }
 
-        _player.Catch(finalNpc);
         Energy = 0;
     }
 
     public void CatchEnd()
     {
-        
     }
-    
+
     /// <summary>
     /// NpcSwitchMask
     /// </summary>
