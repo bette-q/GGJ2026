@@ -13,12 +13,17 @@ public class NPC : BaseMono
 
     public bool IsLeft => _isLeft;
     public bool IsScapegoat => _isScapegoat;
-    
+
     protected override void InitComponent()
     {
         _mask = gameObject.GetComponent<Mask>();
     }
-    
+
+    public PlayerMaskType GetMaskType()
+    {
+        return _mask.CurMaskType;
+    }
+
     protected override void OnInit()
     {
         _isLeft = true;
@@ -36,12 +41,13 @@ public class NPC : BaseMono
     {
         _isScapegoat = isScapegoat;
     }
-    
+
     IEnumerator RandomMove()
     {
         while (true)
         {
             _waitTime = Random.Range(_gameSetting.npcMinWaitTime, _gameSetting.npcMaxWaitTime);
+            var delay = 0f;
             yield return new WaitForSeconds(_waitTime);
             var moveDistance = Random.Range(_gameSetting.npcMinSingleMovementDistance,
                 _gameSetting.npcMaxSingleMovementDistance);
@@ -51,14 +57,18 @@ public class NPC : BaseMono
             newPos.y = Mathf.Clamp(newPos.y, _bounds.min.y, _bounds.max.y);
             newPos.z = transform.position.z;
             _targetPos = newPos;
-            
+
             var nextIsLeft = _targetPos.x < transform.position.x;
             if (nextIsLeft != _isLeft)
             {
-                _mask.SetDirection(!nextIsLeft);
+                delay = _mask.SetDirection(nextIsLeft);
                 _isLeft = nextIsLeft;
             }
-            
+
+            if (delay > 0)
+            {
+                yield return new WaitForSeconds(delay);
+            }
             _isMoving = true;
         }
     }

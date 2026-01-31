@@ -14,4 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxEnergy: 100
   moveSpeed: 5
-  rotateSpeed: 360
+  npcMinWaitTime: 1
+  npcMaxWaitTime: 4
+  npcMaxSingleMovementDistance: 5
+  npcMinSingleMovementDistance: 1
+  volume: 0.5
+  bpm: 160
+  perfectWindowMs: 80
+  goodWindowMs: 160
+  roundDuration: 120
+  maxNpcCount: 30
+  minNpcCount: 25
+  p1SecondaryCd: 0.1
+  p1PrimaryDistance: 5
+  p2PrimaryCd: 35
+  p2AutoPrimaryTime: 40
+  p2ScapegoatCount: 2
