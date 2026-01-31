@@ -42,17 +42,27 @@ public class Mask : BaseMono
 
     protected override void InitEvent()
     {
-        AddEvent(EventKey.PlayerSwitchMask, OnPlayerSwitchMask);
+        AddEvent(EventKey.PlayerSwitchMask1, OnPlayerSwitchMask1);
+        AddEvent(EventKey.PlayerSwitchMask2, OnPlayerSwitchMask2);
     }
 
-    private void OnPlayerSwitchMask(object obj)
+    private void OnPlayerSwitchMask1(object obj)
     {
-        if (_npc?.IsScapegoat == true || _player is null)
+        if (_player?.IsPlayer1 == true)
         {
             SetMask((PlayerMaskType)obj);
         }
     }
 
+    private void OnPlayerSwitchMask2(object obj)
+    {
+        if (_npc?.IsScapegoat == true || _player?.IsPlayer1 == false)
+        {
+            SetMask((PlayerMaskType)obj);
+        }
+    }
+
+    
     public void ApplyMask(PlayerMaskType type)
     {
         SetMask(type);

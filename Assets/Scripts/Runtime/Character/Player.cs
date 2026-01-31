@@ -137,8 +137,8 @@ public class Player : BaseMono
 
     private void SwitchMask(PlayerMaskType maskType)
     {
-        if (_isPlayer1) return;
-        TriggerEvent(EventKey.PlayerSwitchMask, maskType);
+        var key = _isPlayer1 ? EventKey.PlayerSwitchMask1 : EventKey.PlayerSwitchMask2;
+        TriggerEvent(key, maskType);
     }
 
     private void OnMaskSwitch1(InputAction.CallbackContext context)

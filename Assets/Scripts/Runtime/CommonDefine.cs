@@ -12,8 +12,12 @@ public class EventKey
 
     public const string NpcSwitchMask = "NpcSwitchMask";
     public const string NpcSwitchMaskRequest = "NpcSwitchMaskRequest";
-    public const string PlayerSwitchMask = "PlayerSwitchMask";
+    public const string PlayerSwitchMask1 = "PlayerSwitchMask1";
+    public const string PlayerSwitchMask2 = "PlayerSwitchMask2";
     public const string MaskMatchType = "MaskMatchType";
+
+    public const string ChangeMusicTempo = "changeMusicTempo";
+
 }
 
 public enum GameState
@@ -60,9 +64,4 @@ public static class Extensions
             _ => $"Mask3_{str}"
         };
     }
-}
-
-public interface IMask
-{
-    public PlayerMaskType GetMaskType();
 }
