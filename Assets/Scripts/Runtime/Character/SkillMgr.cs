@@ -10,6 +10,8 @@ public class SkillMgr : BaseMono
     private float _p1SecondaryLastUseTime = float.MinValue;
     private float _p2PrimaryLastUseTime = float.MinValue;
 
+    private Coroutine _p1SecondaryCoroutine;
+
     public int Energy
     {
         get => _energy;
@@ -49,6 +51,12 @@ public class SkillMgr : BaseMono
 
         _p1SecondaryLastUseTime = float.MinValue;
         _p2PrimaryLastUseTime = float.MinValue;
+
+        if (_p1SecondaryCoroutine != null)
+        {
+            StopCoroutine(_p1SecondaryCoroutine);
+            _p1SecondaryCoroutine = null;
+        }
     }
 
     private bool IsSkillOnCooldown(float lastUseTime, float cooldownTime)
@@ -109,7 +117,7 @@ public class SkillMgr : BaseMono
             else
             {
                 _gameManager.ChangeState(GameState.GameOver);
-                var view= _gameManager.UIRoot.OpenView<GameEndView>();        
+                var view = _gameManager.UIRoot.OpenView<GameEndView>();
                 view.SetData(true);
             }
         }
@@ -137,9 +145,23 @@ public class SkillMgr : BaseMono
             return;
         }
 
-        TriggerEvent(EventKey.NpcSwitchMaskRequest);
+        if (_p1SecondaryCoroutine != null)
+        {
+            StopCoroutine(_p1SecondaryCoroutine);
+        }
+
+        _p1SecondaryCoroutine = StartCoroutine(P1SecondarySkillCoroutine());
 
         _p1SecondaryLastUseTime = Time.time;
+    }
+
+
+    private IEnumerator P1SecondarySkillCoroutine()
+    {
+        TriggerEvent(EventKey.NpcStopMove, true);
+        yield return new WaitForSeconds(_gameSetting.p1SecondaryDurationTime);
+        TriggerEvent(EventKey.NpcStopMove, false);
+        _p1SecondaryCoroutine = null;
     }
 
     /// <summary>
@@ -166,7 +188,6 @@ public class SkillMgr : BaseMono
         _p2PrimaryLastUseTime = Time.time;
     }
 
-
     public float GetP1SecondaryCd()
     {
         return GetSkillRemainingCooldown(_p1SecondaryLastUseTime, _gameSetting.p1SecondaryCd);
@@ -175,5 +196,13 @@ public class SkillMgr : BaseMono
     public float GetP2PrimaryCd()
     {
         return GetSkillRemainingCooldown(_p2PrimaryLastUseTime, _gameSetting.p2PrimaryCd);
+    }
+
+    protected override void OnDestroy()
+    {
+        if (_p1SecondaryCoroutine != null)
+        {
+            StopCoroutine(_p1SecondaryCoroutine);
+        }
     }
 }

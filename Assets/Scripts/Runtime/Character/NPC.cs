@@ -10,6 +10,9 @@ public class NPC : BaseMono
     private bool _isScapegoat;
     private Mask _mask;
     private bool _isLeft;
+    
+    private bool _isStopped = false; 
+    private Coroutine _randomMoveCoroutine;
 
     public bool IsLeft => _isLeft;
     public bool IsScapegoat => _isScapegoat;
@@ -19,22 +22,42 @@ public class NPC : BaseMono
         _mask = gameObject.GetComponent<Mask>();
     }
 
-    public PlayerMaskType GetMaskType()
-    {
-        return _mask.CurMaskType;
-    }
-
     protected override void OnInit()
     {
         _isLeft = true;
+    }
+
+    protected override void InitEvent()
+    {
+        AddEvent(EventKey.NpcStopMove, OnNpcStopMove);
+    }
+
+    private void OnNpcStopMove(object obj)
+    {
+        if (obj is bool shouldStop)
+        {
+            _isStopped = shouldStop;
+            
+            if (shouldStop)
+            {
+                _isMoving = false;
+            }
+        }
     }
 
     public void SetData(Bounds bounds)
     {
         _bounds = bounds;
         _isScapegoat = false;
+        _isStopped = false; 
         _mask.Reset();
-        StartCoroutine(RandomMove());
+        
+        if (_randomMoveCoroutine != null)
+        {
+            StopCoroutine(_randomMoveCoroutine);
+        }
+        
+        _randomMoveCoroutine = StartCoroutine(RandomMove());
     }
 
     public void SetScapegoat(bool isScapegoat)
@@ -47,8 +70,17 @@ public class NPC : BaseMono
         while (true)
         {
             _waitTime = Random.Range(_gameSetting.npcMinWaitTime, _gameSetting.npcMaxWaitTime);
-            var delay = 0f;
-            yield return new WaitForSeconds(_waitTime);
+            float elapsedWaitTime = 0f;
+            
+            while (elapsedWaitTime < _waitTime)
+            {
+                if (!_isStopped)
+                {
+                    elapsedWaitTime += Time.deltaTime;
+                }
+                yield return null;
+            }
+            
             var moveDistance = Random.Range(_gameSetting.npcMinSingleMovementDistance,
                 _gameSetting.npcMaxSingleMovementDistance);
             var randomDirection = Random.insideUnitCircle.normalized;
@@ -59,6 +91,8 @@ public class NPC : BaseMono
             _targetPos = newPos;
 
             var nextIsLeft = _targetPos.x < transform.position.x;
+            var delay = 0f;
+            
             if (nextIsLeft != _isLeft)
             {
                 delay = _mask.SetDirection(nextIsLeft);
@@ -67,17 +101,31 @@ public class NPC : BaseMono
 
             if (delay > 0)
             {
-                yield return new WaitForSeconds(delay);
+                float elapsedDelay = 0f;
+                while (elapsedDelay < delay)
+                {
+                    if (!_isStopped)
+                    {
+                        elapsedDelay += Time.deltaTime;
+                    }
+                    yield return null;
+                }
             }
-            _isMoving = true;
+
+            if (!_isStopped)
+            {
+                _isMoving = true;
+            }
         }
     }
 
     void Update()
     {
-        if (!_isMoving) return;
+        if (!_isMoving || _isStopped) return;
+        
         transform.position =
             Vector3.MoveTowards(transform.position, _targetPos, _gameSetting.moveSpeed * Time.deltaTime);
+        
         if (Vector3.Distance(transform.position, _targetPos) < 0.1f)
         {
             _isMoving = false;
@@ -87,8 +135,22 @@ public class NPC : BaseMono
     public void ResetMovement()
     {
         _isMoving = false;
+        _isStopped = false;
         _mask.Reset();
-        StopCoroutine(RandomMove());
-        StartCoroutine(RandomMove());
+        
+        if (_randomMoveCoroutine != null)
+        {
+            StopCoroutine(_randomMoveCoroutine);
+        }
+        
+        _randomMoveCoroutine = StartCoroutine(RandomMove());
+    }
+
+    protected override void OnDestroy()
+    {
+        if (_randomMoveCoroutine != null)
+        {
+            StopCoroutine(_randomMoveCoroutine);
+        }
     }
 }

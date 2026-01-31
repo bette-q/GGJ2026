@@ -59,7 +59,6 @@ public class Player : BaseMono
         }
 
         _inputActions.Enable();
-        // _mask?.SetDirection(_isLeft);
     }
 
     public void ResetData()

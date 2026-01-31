@@ -24,6 +24,7 @@ public class GameSetting : ScriptableObject
     public int minNpcCount = 25;
 
     [Header("SKill")] public float p1SecondaryCd = 26f;
+    public float p1SecondaryDurationTime = 1f;
     public float p1PrimaryDistance = 5f;
     public float p2PrimaryCd = 35f;
     public int p2AutoPrimaryTime = 40;
