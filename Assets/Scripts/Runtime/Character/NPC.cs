@@ -33,8 +33,8 @@ public class NPC : BaseMono
     {
         _bounds = bounds;
         _isScapegoat = false;
-        StartCoroutine(RandomMove());
         _mask.Reset();
+        StartCoroutine(RandomMove());
     }
 
     public void SetScapegoat(bool isScapegoat)

@@ -77,15 +77,19 @@ public class Player : BaseMono
     {
         #region 测试需要删除
 
-        if (Input.GetKeyDown(KeyCode.R))
+        if (_isPlayer1)
         {
-            _skillMgr.Energy = 100;
-        }
+            if (Input.GetKeyDown(KeyCode.R))
+            {
+                _skillMgr.Energy = 100;
+            }
 
-        if (Input.GetKeyDown(KeyCode.T))
-        {
-            TriggerEvent(EventKey.NpcSwitchMask, Extensions.RandomOne());
+            if (Input.GetKeyDown(KeyCode.T))
+            {
+                TriggerEvent(EventKey.NpcSwitchMask, Extensions.RandomOne());
+            }
         }
+       
 
         #endregion
 
