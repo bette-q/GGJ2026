@@ -36,6 +36,7 @@ public sealed class MaskMarkerCoordinator : BaseMono
             return;
         }
 
+        Debug.Log($"Marker received: {markerName} @ {positionMs}ms");
         TriggerMaskSwitch();
     }
 
@@ -46,7 +47,14 @@ public sealed class MaskMarkerCoordinator : BaseMono
 
     private void TriggerMaskSwitch()
     {
-        var maskType = (PlayerMaskType)UnityEngine.Random.Range(0, 3);
+        var currentIndex = _gameManager.CurrentNpcMaskIndex;
+        var nextIndex = UnityEngine.Random.Range(0, 3);
+        if (currentIndex >= 0 && nextIndex == currentIndex)
+        {
+            nextIndex = (nextIndex + 1 + UnityEngine.Random.Range(0, 2)) % 3;
+        }
+
+        var maskType = (PlayerMaskType)nextIndex;
         _gameManager.SetCurrentNpcMaskIndex((int)maskType);
         var payload = new MaskSwitchPayload
         {
