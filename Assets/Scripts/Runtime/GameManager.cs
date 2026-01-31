@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -15,6 +16,13 @@ public class GameManager : MonoBehaviour
     public int CurrentNpcMaskIndex { get; private set; } = -1;
     public float GameStartTime { get; private set; }
 
+
+    private void Start()
+    {
+        Camera.main.transparencySortMode = TransparencySortMode.CustomAxis;
+        Camera.main.transparencySortAxis = new Vector3(0, 1, 0);
+
+    }
 
     public void SetCurrentNpcMaskIndex(int maskIndex)
     {
