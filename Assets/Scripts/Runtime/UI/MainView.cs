@@ -16,13 +16,15 @@ public class MainView : BaseMono
     private SkillInfo _p2SkillInfo;
 
     private Image _progressBar;
+    private GameObject _energyAnim;
 
     protected override void InitComponent()
     {
         _countDown = gameObject.GetChildComponent<TMP_Text>("Timer/TimerText");
         _progressBar = gameObject.GetChildComponent<Image>("ProgressBg/progress");
-        _p1SkillInfo = new SkillInfo(gameObject.GetChildGameObject("P1").GetChildGameObject("Skill"));
-        _p2SkillInfo = new SkillInfo(gameObject.GetChildGameObject("P2").GetChildGameObject("Skill"));
+        _energyAnim = gameObject.GetChildGameObject("ProgressBg/EnergyAnim");
+        _p1SkillInfo = new SkillInfo(gameObject.GetChildGameObject("P1/Skill"));
+        _p2SkillInfo = new SkillInfo(gameObject.GetChildGameObject("P2/Skill"));
     }
 
     protected override void InitEvent()
@@ -82,6 +84,10 @@ public class MainView : BaseMono
     {
         var value = (int)obj;
         _progressBar.fillAmount = Mathf.Clamp(value / (float)_gameSetting.maxEnergy, 0, 1);
+        if (_energyAnim != null)
+        {
+            _energyAnim.SetActive(value >= _gameSetting.maxEnergy);
+        }
     }
 
     private void Update()
