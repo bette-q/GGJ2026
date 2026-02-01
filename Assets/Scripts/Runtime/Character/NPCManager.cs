@@ -20,7 +20,6 @@ public class NPCManager : BaseMono
     public List<NPC> Scapegoats => _scapegoats;
 
 
-
     protected override void InitComponent()
     {
         _npcRoot = new GameObject("NPCRoot").transform;
@@ -91,7 +90,7 @@ public class NPCManager : BaseMono
         {
             var p1 = Instantiate(playerPrefab, _npcRoot);
             _player1 = p1.GetComponent<Player>();
-            _player1.SetData(true);
+            _player1.SetData(true, _bounds);
             p1.name = "Player1";
         }
 
@@ -99,7 +98,7 @@ public class NPCManager : BaseMono
         {
             var p2 = Instantiate(playerPrefab, _npcRoot);
             _player2 = p2.GetComponent<Player>();
-            _player2.SetData(false);
+            _player2.SetData(false, _bounds);
             p2.name = "Player2";
         }
 
@@ -128,3 +127,4 @@ public class NPCManager : BaseMono
             }
         }
     }
+}

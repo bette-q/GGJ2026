@@ -32,4 +32,4 @@ MonoBehaviour:
   p2PrimaryCd: 35
   p2AutoPrimaryTime: 40
   p2ScapegoatCount: 2
-  catchWaitTime: 5
+  catchWaitTime: 2

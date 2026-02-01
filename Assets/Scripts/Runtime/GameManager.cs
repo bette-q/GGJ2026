@@ -16,12 +16,16 @@ public class GameManager : MonoBehaviour
     public int CurrentNpcMaskIndex { get; private set; } = -1;
     public float GameStartTime { get; private set; }
 
+    private void Awake()
+    {
+        Screen.SetResolution(1920, 1080, false);  // 设置你想要的初始大小
+        Screen.fullScreenMode = FullScreenMode.Windowed;
+    }
 
     private void Start()
     {
         Camera.main.transparencySortMode = TransparencySortMode.CustomAxis;
         Camera.main.transparencySortAxis = new Vector3(0, 1, 0);
-
     }
 
     public void SetCurrentNpcMaskIndex(int maskIndex)
@@ -47,7 +51,6 @@ public class GameManager : MonoBehaviour
         {
             FMODManager.Instance?.TransitionToIntro();
             EventMgr.TriggerEvent(EventKey.GameEnd);
-            
         }
     }
 }

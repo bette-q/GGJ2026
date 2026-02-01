@@ -29,6 +29,8 @@ public class Player : BaseMono
     private Coroutine _catchCoroutine;
     private Coroutine _beCaughtCoroutine;
 
+    private Bounds _movementBounds;
+
     protected override void InitComponent()
     {
         _inputActions = new InputSystem_Actions();
@@ -49,11 +51,11 @@ public class Player : BaseMono
         _lastPosition = transform.position;
         _isCaught = false;
     }
-
-    public void SetData(bool isPlayer1)
+    
+    public void SetData(bool isPlayer1, Bounds bounds)
     {
         _isPlayer1 = isPlayer1;
-
+        _movementBounds = bounds;
         if (isPlayer1)
         {
             _moveAction = _inputActions.P1.Move;
@@ -151,10 +153,9 @@ public class Player : BaseMono
         _isCaught = true;
         _canMove = false;
 
-        _mask.MoveRole(true);
         _npcManager.SetNpcDim(true);
 
-        yield return new WaitForSeconds(_gameSetting.catchWaitTime);
+        yield return new WaitForSeconds(_gameSetting.waitEndTime);
         _npcManager.SetNpcDim(false);
         _beCaughtCoroutine = null;
         SetGameEnd();
@@ -207,7 +208,9 @@ public class Player : BaseMono
         var input = _moveAction.ReadValue<Vector2>();
         if (input != Vector2.zero)
         {
-            transform.position += new Vector3(input.x, input.y, 0) * (_gameSetting.moveSpeed * Time.deltaTime);
+            var newPosition = transform.position + new Vector3(input.x, input.y, 0) * (_gameSetting.moveSpeed * Time.deltaTime);
+            newPosition = ClampPositionToBounds(newPosition);
+            transform.position = newPosition;
 
             if (input.x != 0)
             {
@@ -226,6 +229,13 @@ public class Player : BaseMono
 
             _lastPosition = transform.position;
         }
+    }
+
+    private Vector3 ClampPositionToBounds(Vector3 position)
+    {
+        position.x = Mathf.Clamp(position.x, _movementBounds.min.x, _movementBounds.max.x);
+        position.y = Mathf.Clamp(position.y, _movementBounds.min.y, _movementBounds.max.y);
+        return position;
     }
 
     private IEnumerator HandleDirectionSwitch(bool nextIsLeft)
