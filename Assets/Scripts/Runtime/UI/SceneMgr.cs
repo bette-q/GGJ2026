@@ -16,6 +16,17 @@ public class SceneMgr : BaseMono
     {
         AddEvent(EventKey.GameStart, OnGameStart);
         AddEvent(EventKey.ChangeMusicTempo, OnChangeMusicTempo);
+        FMODManager.MarkerHit += OnMarkerHit;
+    }
+
+    private void OnMarkerHit(string markerName, int positionMs)
+    {
+        if (markerName != "Stage2")
+        {
+            return;
+        }
+
+        EventMgr.TriggerEvent(EventKey.ChangeMusicTempo);
     }
 
     private void OnChangeMusicTempo(object obj)
@@ -30,6 +41,12 @@ public class SceneMgr : BaseMono
         var state = _animation["Normal"];
         state.wrapMode = WrapMode.Loop;
         _animation.Play("Normal");
+    }
+
+    protected override void OnDestroy()
+    {
+        FMODManager.MarkerHit -= OnMarkerHit;
+        base.OnDestroy();
     }
 
 }

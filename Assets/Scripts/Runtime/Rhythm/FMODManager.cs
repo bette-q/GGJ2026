@@ -105,10 +105,6 @@ public sealed class FMODManager : MonoBehaviour
     private void HandleMarker(string markerName, int positionMs)
     {
         MarkerHit?.Invoke(markerName, positionMs);
-        if (markerName == "Stage 2")
-        {
-            EventMgr.TriggerEvent(EventKey.ChangeMusicTempo);
-        }
     }
 
     public bool TryGetTimelinePositionMs(out int positionMs)
