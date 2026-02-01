@@ -133,6 +133,19 @@ public sealed class FMODManager : MonoBehaviour
         SetStage(1);
     }
 
+    public void HardRestartToIntro()
+    {
+        if (!_isStarted)
+        {
+            return;
+        }
+
+        _instance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+        _instance.setParameterByName("Stage", 0);
+        _instance.setTimelinePosition(0);
+        _instance.start();
+    }
+
     private void SetStage(int stageValue)
     {
         if (!_isStarted)

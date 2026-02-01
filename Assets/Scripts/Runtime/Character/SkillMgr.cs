@@ -118,12 +118,14 @@ public class SkillMgr : BaseMono
             }
             else
             {
+                FMODManager.Instance?.PlayCatchCorrectSound();
                 p2.BeCaught();
                 _player.Catch(p2.transform.position.x);
             }
         }
         else if (nearestNpc != null)
         {
+            FMODManager.Instance?.PlayCatchWrongSound();
             nearestNpc.SetScapegoat(false);
             nearestNpc.Mask.BeCaught();
             _player.Catch(nearestNpc?.transform.position.x);

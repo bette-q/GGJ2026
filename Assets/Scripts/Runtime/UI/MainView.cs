@@ -66,6 +66,7 @@ public class MainView : BaseMono
     {
         if (_countDownCoroutine != null)
         {
+            FMODManager.Instance?.HardRestartToIntro();
             StopCoroutine(_countDownCoroutine);
             _countDownCoroutine = null;
         }
