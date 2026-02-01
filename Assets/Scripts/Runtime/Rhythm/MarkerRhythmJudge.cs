@@ -65,6 +65,12 @@ public sealed class MarkerRhythmJudge : BaseMono
         {
             return;
         }
+        
+        if (nearestBeatIndex < _beats.Count && _beats[nearestBeatIndex].Resolved)
+        {
+            Debug.Log($"IGNORED (beat {nearestBeatTimeMs}ms already resolved)");
+            return;
+        }
 
         var diffMs = Mathf.Abs(positionMs - nearestBeatTimeMs);
         //Debug.Log($"Rhythm judge: input {positionMs}ms vs beat {nearestBeatTimeMs}ms (diff {diffMs:0.0}ms)");
