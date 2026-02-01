@@ -30,7 +30,7 @@ public sealed class MaskMarkerCoordinator : BaseMono
             return;
         }
 
-        Debug.Log($"Marker received: {markerName} @ {positionMs}ms");
+        //Debug.Log($"Marker received: {markerName} @ {positionMs}ms");
         TriggerMaskSwitch();
     }
 

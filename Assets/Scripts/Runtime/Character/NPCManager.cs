@@ -110,7 +110,8 @@ public class NPCManager : BaseMono
 
     public void SetNpcDim(bool isDim)
     {
-        var alpha = isDim ? _gameSetting.npcDimAlpha : 1f;
+        var tint = isDim ? _gameSetting.npcDimAlpha : 1f;
+        var color = new Color(tint, tint, tint, 1f);
         foreach (var npc in _npcPool)
         {
             if (npc is null || !npc.gameObject.activeSelf)
@@ -121,8 +122,6 @@ public class NPCManager : BaseMono
             var spriteRenderers = npc.GetComponentsInChildren<SpriteRenderer>(true);
             foreach (var sr in spriteRenderers)
             {
-                var color = sr.color;
-                color.a = alpha;
                 sr.color = color;
             }
         }
