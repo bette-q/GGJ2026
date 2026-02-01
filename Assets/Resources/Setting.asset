@@ -24,8 +24,8 @@ MonoBehaviour:
   goodWindowMs: 160
   roundDuration: 109
   maxNpcCount: 30
-  minNpcCount: 30
-  npcDimAlpha: 0.5
+  minNpcCount: 25
+  npcDimAlpha: 0.3
   p1SecondaryCd: 26
   p1SecondaryDurationTime: 1
   p1PrimaryDistance: 5

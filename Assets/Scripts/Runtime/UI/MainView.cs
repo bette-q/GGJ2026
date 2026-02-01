@@ -10,6 +10,7 @@ public class MainView : BaseMono
     private TMP_Text _countDown;
     private int _countDownTime;
     private Coroutine _countDownCoroutine;
+    private bool _isTimerEnding;
 
     private SkillInfo _p1SkillInfo;
     private SkillInfo _p2SkillInfo;
@@ -56,6 +57,7 @@ public class MainView : BaseMono
             _countDown.SetText(_countDownTime.ToString());
         }
 
+        _isTimerEnding = true;
         _gameManager.ChangeState(GameState.GameOver);
         _npcManager.SetNpcDim(true);
         yield return new WaitForSeconds(_gameSetting.catchWaitTime);
@@ -63,11 +65,12 @@ public class MainView : BaseMono
         var view = _gameManager.UIRoot.OpenView<GameEndView>();
         view.SetData(false);
         _countDownCoroutine = null;
+        _isTimerEnding = false;
     }
 
     private void OnGameEnd(object obj)
     {
-        if (_countDownCoroutine != null)
+        if (_countDownCoroutine != null && !_isTimerEnding)
         {
             FMODManager.Instance?.HardRestartToIntro();
             StopCoroutine(_countDownCoroutine);
