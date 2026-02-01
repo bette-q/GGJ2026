@@ -188,18 +188,13 @@ public class Player : BaseMono
 
     private void Update()
     {
-        #region 测试需要删除
+        #region Test
 
         if (_isPlayer1)
         {
-            if (Input.GetKeyDown(KeyCode.R))
+            if (Input.GetKey(KeyCode.LeftControl) && Input.GetKeyDown(KeyCode.R))
             {
                 _skillMgr.Energy = 100;
-            }
-
-            if (Input.GetKeyDown(KeyCode.T))
-            {
-                //TriggerEvent(EventKey.NpcSwitchMask, Extensions.RandomOne());
             }
         }
 
