@@ -21,7 +21,7 @@ MonoBehaviour:
   volume: 1
   perfectWindowMs: 95
   goodWindowMs: 210
-  roundDuration: 105
+  roundDuration: 108
   maxNpcCount: 25
   minNpcCount: 20
   npcDimAlpha: 0.3
@@ -32,4 +32,4 @@ MonoBehaviour:
   p2AutoPrimaryTime: 40
   p2ScapegoatCount: 2
   catchWaitTime: 2
-  waitEndTime: 8
+  waitEndTime: 6

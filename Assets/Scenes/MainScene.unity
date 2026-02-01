@@ -371,6 +371,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1040758917}
     m_Modifications:
+    - target: {fileID: 4352921812540094300, guid: 86eed15be2911b54bb7573034f6ebed6, type: 3}
+      propertyPath: EmissionModule.rateOverTime.scalar
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 4352921812540094303, guid: 86eed15be2911b54bb7573034f6ebed6, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4352921812540094303, guid: 86eed15be2911b54bb7573034f6ebed6, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4352921812540094303, guid: 86eed15be2911b54bb7573034f6ebed6, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4352921812540094303, guid: 86eed15be2911b54bb7573034f6ebed6, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -44
+      objectReference: {fileID: 0}
+    - target: {fileID: 4352921812540094303, guid: 86eed15be2911b54bb7573034f6ebed6, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -194
+      objectReference: {fileID: 0}
     - target: {fileID: 5077274288309147595, guid: 86eed15be2911b54bb7573034f6ebed6, type: 3}
       propertyPath: m_Name
       value: AmbientLight
@@ -848,6 +872,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 289959142350494631, guid: 0a1ee80d0376e8f4ca6c294b2d8264eb, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 7ec26e7f7fe62c04ebfba6c6f745d851, type: 2}
+    - target: {fileID: 289959142350494631, guid: 0a1ee80d0376e8f4ca6c294b2d8264eb, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 605182654044916022, guid: 0a1ee80d0376e8f4ca6c294b2d8264eb, type: 3}
       propertyPath: m_FillAmount
       value: 0

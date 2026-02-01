@@ -153,17 +153,22 @@ public class Player : BaseMono
         _isCaught = true;
         _canMove = false;
 
-        _npcManager.SetNpcDim(true);
+        _gameManager.ChangeState(GameState.GameOver);
+        _npcManager.SetEndPause(true);
 
         yield return new WaitForSeconds(_gameSetting.waitEndTime);
-        _npcManager.SetNpcDim(false);
+        _npcManager.SetEndPause(false);
         _beCaughtCoroutine = null;
         SetGameEnd();
     }
 
     private void SetGameEnd()
     {
-        _gameManager.ChangeState(GameState.GameOver);
+        if (_gameManager.CurGameState != GameState.GameOver)
+        {
+            _gameManager.ChangeState(GameState.GameOver);
+        }
+
         var view = _gameManager.UIRoot.OpenView<GameEndView>();
         view.SetData(true);
     }

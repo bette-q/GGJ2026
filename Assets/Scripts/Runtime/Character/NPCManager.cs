@@ -129,5 +129,10 @@ public class NPCManager : BaseMono
         }
     }
 
+    public void SetEndPause(bool isPaused)
+    {
+        SetNpcDim(isPaused);
+        TriggerEvent(EventKey.NpcStopMove, isPaused);
+    }
 }
 
