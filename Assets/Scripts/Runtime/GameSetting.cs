@@ -32,6 +32,7 @@ public class GameSetting : ScriptableObject
     public int p2ScapegoatCount = 2;
     
     [Header("Catch")]public float catchWaitTime = 2f;
+    public float waitEndTime = 5f;
 }
 
 
