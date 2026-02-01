@@ -18,7 +18,7 @@ public class StoryView : BaseMono
 
     public void Play()
     {
-        var str = "在一场诡异的假面舞会中，每个人都戴着相同的面具。众人之中，有人并非人类。一方隐藏自己，另一方在节奏中寻找破绽。在舞曲结束之前，伪装成功，或被当场识破？";
+        var str = "在一场诡异的假面舞会中，每个人都戴着相同的面具。众人之中，有人并非人类。一方隐藏自己，另一方在节奏中寻找破绽。在舞曲结束之前，伪装成功，或被当场识破?";
         _typeWriter.StartTyping(str);
         _gameManager.ChangeState(GameState.BeforeGameStart);
     }
