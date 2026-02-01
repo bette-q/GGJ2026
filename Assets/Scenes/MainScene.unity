@@ -220,11 +220,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   nonRigidbodyVelocity: 0
   attenuationObject: {fileID: 0}
---- !u!1 &616878253 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5571131898062464127, guid: b1851bcf6851f0542b9fbb503d89e993, type: 3}
-  m_PrefabInstance: {fileID: 135463501457150633}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &732225207
 GameObject:
   m_ObjectHideFlags: 0
@@ -771,6 +766,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 93acc7baef7c3ab449feb61aaa20c108, type: 3}
+--- !u!1 &1871754360 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3532935615010304662, guid: b1851bcf6851f0542b9fbb503d89e993, type: 3}
+  m_PrefabInstance: {fileID: 135463501457150633}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &135463501457150633
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -785,15 +785,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3532935615010304662, guid: b1851bcf6851f0542b9fbb503d89e993, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5096071306220443877, guid: b1851bcf6851f0542b9fbb503d89e993, type: 3}
       propertyPath: lightMask
       value: 
-      objectReference: {fileID: 616878253}
+      objectReference: {fileID: 1871754360}
     - target: {fileID: 5571131898062464127, guid: b1851bcf6851f0542b9fbb503d89e993, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6771369379081833118, guid: b1851bcf6851f0542b9fbb503d89e993, type: 3}
       propertyPath: m_LocalPosition.x
@@ -870,7 +870,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2196182010473140083, guid: 0a1ee80d0376e8f4ca6c294b2d8264eb, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2695005369277994579, guid: 0a1ee80d0376e8f4ca6c294b2d8264eb, type: 3}
       propertyPath: m_fontSize
@@ -1126,7 +1126,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5036673084624437049, guid: 0a1ee80d0376e8f4ca6c294b2d8264eb, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5120441566442999311, guid: 0a1ee80d0376e8f4ca6c294b2d8264eb, type: 3}
       propertyPath: m_fontSize
@@ -1186,7 +1186,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6289427262630930405, guid: 0a1ee80d0376e8f4ca6c294b2d8264eb, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6530718945156660800, guid: 0a1ee80d0376e8f4ca6c294b2d8264eb, type: 3}
       propertyPath: m_AnchorMax.x
@@ -1215,6 +1215,10 @@ PrefabInstance:
     - target: {fileID: 6683476921999381991, guid: 0a1ee80d0376e8f4ca6c294b2d8264eb, type: 3}
       propertyPath: m_Name
       value: UIRoot
+      objectReference: {fileID: 0}
+    - target: {fileID: 6683476921999381991, guid: 0a1ee80d0376e8f4ca6c294b2d8264eb, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7150970434896389669, guid: 0a1ee80d0376e8f4ca6c294b2d8264eb, type: 3}
       propertyPath: m_fontSize

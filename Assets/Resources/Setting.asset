@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c7e3f89e75013747ae736ee39a1140b, type: 3}
   m_Name: Setting
   m_EditorClassIdentifier: 
-  maxEnergy: 100
+  maxEnergy: 50
   moveSpeed: 2
   npcMinWaitTime: 1
   npcMaxWaitTime: 4
@@ -23,13 +23,14 @@ MonoBehaviour:
   perfectWindowMs: 80
   goodWindowMs: 160
   roundDuration: 109
-  maxNpcCount: 30
-  minNpcCount: 25
+  maxNpcCount: 25
+  minNpcCount: 20
   npcDimAlpha: 0.3
-  p1SecondaryCd: 26
-  p1SecondaryDurationTime: 1
+  p1SecondaryCd: 16
+  p1SecondaryDurationTime: 3
   p1PrimaryDistance: 5
   p2PrimaryCd: 35
   p2AutoPrimaryTime: 40
   p2ScapegoatCount: 2
   catchWaitTime: 2
+  waitEndTime: 5

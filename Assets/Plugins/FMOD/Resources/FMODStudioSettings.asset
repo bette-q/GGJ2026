@@ -390,8 +390,8 @@ MonoBehaviour:
   switchSettingsMigration: 1
   HasSourceProject: 1
   HasPlatforms: 1
-  sourceProjectPath: Assets/Plugins/Mask Fmod/Mask Fmod.fspro
-  sourceBankPath: Assets/Plugins/Mask Fmod/Build
+  sourceProjectPath: Assets/Plugins/Mask Fmod New/Mask Fmod.fspro
+  sourceBankPath: Assets/Plugins/Mask Fmod New/Build
   sourceBankPathUnformatted: 
   BankRefreshCooldown: 5
   ShowBankRefreshWindow: 1
