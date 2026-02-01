@@ -41,6 +41,9 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
-  - name: Role
+  - name: UI
     uniqueID: 665614827
+    locked: 0
+  - name: FX
+    uniqueID: 2787675897
     locked: 0

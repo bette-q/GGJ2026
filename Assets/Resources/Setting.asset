@@ -19,9 +19,8 @@ MonoBehaviour:
   npcMaxSingleMovementDistance: 5
   npcMinSingleMovementDistance: 1
   volume: 1
-  bpm: 160
-  perfectWindowMs: 100
-  goodWindowMs: 250
+  perfectWindowMs: 95
+  goodWindowMs: 210
   roundDuration: 105
   maxNpcCount: 25
   minNpcCount: 20

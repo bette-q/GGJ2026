@@ -1996,11 +1996,11 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3007434855949204400}
+  - {fileID: 6114968092556821640}
   - {fileID: 3494558317634040786}
-  - {fileID: 2253158803008320473}
   - {fileID: 4435277998751445568}
   - {fileID: 2537245439204438469}
-  - {fileID: 6114968092556821640}
+  - {fileID: 2253158803008320473}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
