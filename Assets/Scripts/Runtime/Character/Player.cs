@@ -80,6 +80,7 @@ public class Player : BaseMono
     public void ResetData()
     {
         _skillMgr.ResetData();
+        _mask?.MoveRole(true);
         _canMove = true;
         _isCatching = false;
         _isCaught = false;
@@ -149,7 +150,6 @@ public class Player : BaseMono
     {
         _isCaught = true;
         _canMove = false;
-        _mask.MoveRole(true);
         yield return new WaitForSeconds(_gameSetting.catchWaitTime);
         _beCaughtCoroutine = null;
         SetGameEnd();
