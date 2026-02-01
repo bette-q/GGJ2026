@@ -39,57 +39,68 @@ public class NPCManager : BaseMono
     public void Spawn()
     {
         var npcPrefab = Resources.Load<GameObject>("Prefabs/NPC");
+        if (npcPrefab == null)
+        {
+            return;
+        }
+
         var count = Random.Range(_gameSetting.minNpcCount, _gameSetting.maxNpcCount);
-        Debug.Log($"count========{count}");
         _bounds = _moveRange.GetComponent<Collider2D>().bounds;
 
-        foreach (var npc in _npcPool)
+        while (_npcPool.Count > count)
         {
-            npc.gameObject.SetActive(false);
+            int lastIndex = _npcPool.Count - 1;
+            var npc = _npcPool[lastIndex];
+            _npcPool.RemoveAt(lastIndex);
+
+            if (npc != null && npc.gameObject != null)
+            {
+                Destroy(npc.gameObject);
+            }
+        }
+
+        while (_npcPool.Count < count)
+        {
+            var npc = Instantiate(npcPrefab, _npcRoot);
+            var npcComponent = npc.GetComponent<NPC>();
+            npcComponent.SetData(_bounds);
+            _npcPool.Add(npcComponent);
         }
 
         for (var i = 0; i < count; i++)
         {
-            GameObject npc;
-            if (i < _npcPool.Count)
-            {
-                var npcComp = _npcPool[i];
-                npc = npcComp.gameObject;
-                npc.SetActive(true);
-                npcComp.ResetMovement();
-            }
-            else
-            {
-                npc = Instantiate(npcPrefab, _npcRoot);
-                var npcComponent = npc.GetComponent<NPC>();
-                npcComponent.SetData(_bounds);
-                _npcPool.Add(npcComponent);
-            }
-
+            var npc = _npcPool[i];
+            npc.gameObject.SetActive(true);
             npc.transform.position = GetRandomPosition();
+            npc.ResetMovement();
+            npc.SetScapegoat(false);
         }
 
         _scapegoats.Clear();
-        for (var i = 0; i < _gameSetting.p2ScapegoatCount; i++)
+        int scapegoatCount = Mathf.Min(_gameSetting.p2ScapegoatCount, count);
+        for (var i = 0; i < scapegoatCount; i++)
         {
             var npc = _npcPool[i];
             npc.SetScapegoat(true);
             _scapegoats.Add(npc);
         }
-        
+
         var playerPrefab = Resources.Load<GameObject>("Prefabs/Player");
-        if (_player1 is null)
+
+        if (_player1 == null)
         {
             var p1 = Instantiate(playerPrefab, _npcRoot);
             _player1 = p1.GetComponent<Player>();
             _player1.SetData(true);
+            p1.name = "Player1";
         }
 
-        if (_player2 is null)
+        if (_player2 == null)
         {
             var p2 = Instantiate(playerPrefab, _npcRoot);
             _player2 = p2.GetComponent<Player>();
             _player2.SetData(false);
+            p2.name = "Player2";
         }
 
         _player1.transform.position = GetRandomPosition();
@@ -117,4 +128,3 @@ public class NPCManager : BaseMono
             }
         }
     }
-}
