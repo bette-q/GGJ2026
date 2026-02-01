@@ -51,7 +51,7 @@ public class Player : BaseMono
         _lastPosition = transform.position;
         _isCaught = false;
     }
-    
+
     public void SetData(bool isPlayer1, Bounds bounds)
     {
         _isPlayer1 = isPlayer1;
@@ -87,6 +87,8 @@ public class Player : BaseMono
         _isCatching = false;
         _isCaught = false;
         _catch.SetActive(false);
+        var index = GameManager.Instance.CurrentNpcMaskIndex;
+        _mask?.ApplyMask(index > 0 ? (PlayerMaskType)index : PlayerMaskType.Mask1);
 
         if (_directionSwitchCoroutine != null)
         {
@@ -208,7 +210,8 @@ public class Player : BaseMono
         var input = _moveAction.ReadValue<Vector2>();
         if (input != Vector2.zero)
         {
-            var newPosition = transform.position + new Vector3(input.x, input.y, 0) * (_gameSetting.moveSpeed * Time.deltaTime);
+            var newPosition = transform.position +
+                              new Vector3(input.x, input.y, 0) * (_gameSetting.moveSpeed * Time.deltaTime);
             newPosition = ClampPositionToBounds(newPosition);
             transform.position = newPosition;
 

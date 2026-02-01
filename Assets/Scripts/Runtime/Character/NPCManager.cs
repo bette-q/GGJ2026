@@ -72,6 +72,7 @@ public class NPCManager : BaseMono
             var npc = _npcPool[i];
             npc.gameObject.SetActive(true);
             npc.transform.position = GetRandomPosition();
+            npc.Reset();
             npc.ResetMovement();
             npc.SetScapegoat(false);
         }

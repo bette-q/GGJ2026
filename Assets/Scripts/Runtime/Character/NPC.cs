@@ -1,5 +1,7 @@
+using System;
 using System.Collections;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class NPC : BaseMono
 {
@@ -175,6 +177,12 @@ public class NPC : BaseMono
         }
 
         _randomMoveCoroutine = StartCoroutine(RandomMove());
+    }
+
+    public void Reset()
+    {
+        var index = GameManager.Instance.CurrentNpcMaskIndex;
+        _mask?.ApplyMask(index > 0 ? (PlayerMaskType)index : PlayerMaskType.Mask1);
     }
 
     protected override void OnDestroy()
