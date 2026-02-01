@@ -15,7 +15,8 @@ public class GameSetting : ScriptableObject
 
     [Header("Volume")] public float volume = 0.5f;
 
-    [Header("Rhythm")] public float bpm = 160f;
+    [Header("Rhythm")] 
+    //public float bpm = 160f;
     public float perfectWindowMs = 80f;
     public float goodWindowMs = 160f;
 

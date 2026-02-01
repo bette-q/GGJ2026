@@ -70,9 +70,9 @@ public class MainView : BaseMono
 
     private void OnGameEnd(object obj)
     {
+        FMODManager.Instance?.HardRestartToIntro();
         if (_countDownCoroutine != null && !_isTimerEnding)
         {
-            FMODManager.Instance?.TransitionToIntro();
             StopCoroutine(_countDownCoroutine);
             _countDownCoroutine = null;
         }

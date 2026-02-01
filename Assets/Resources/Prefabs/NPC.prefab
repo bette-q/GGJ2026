@@ -73,8 +73,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c0ced9c6c388134d937ddad14b81c60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  markerLeadMs: 265
-  switchLeadMs: 100
+  markerLeadMs: 289
+  switchLeadMs: 200
 --- !u!1 &6655337689978193105
 GameObject:
   m_ObjectHideFlags: 0

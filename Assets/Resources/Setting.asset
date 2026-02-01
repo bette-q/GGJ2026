@@ -18,11 +18,11 @@ MonoBehaviour:
   npcMaxWaitTime: 4
   npcMaxSingleMovementDistance: 5
   npcMinSingleMovementDistance: 1
-  volume: 0.8440468
+  volume: 1
   bpm: 160
-  perfectWindowMs: 80
-  goodWindowMs: 160
-  roundDuration: 109
+  perfectWindowMs: 100
+  goodWindowMs: 250
+  roundDuration: 105
   maxNpcCount: 25
   minNpcCount: 20
   npcDimAlpha: 0.3
@@ -33,4 +33,4 @@ MonoBehaviour:
   p2AutoPrimaryTime: 40
   p2ScapegoatCount: 2
   catchWaitTime: 2
-  waitEndTime: 5
+  waitEndTime: 8
