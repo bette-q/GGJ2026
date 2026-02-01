@@ -57,6 +57,9 @@ public class MainView : BaseMono
         }
 
         _gameManager.ChangeState(GameState.GameOver);
+        _npcManager.SetNpcDim(true);
+        yield return new WaitForSeconds(_gameSetting.catchWaitTime);
+        _npcManager.SetNpcDim(false);
         var view = _gameManager.UIRoot.OpenView<GameEndView>();
         view.SetData(false);
         _countDownCoroutine = null;

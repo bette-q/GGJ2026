@@ -22,6 +22,7 @@ public class GameSetting : ScriptableObject
     [Header("Game")] public int roundDuration = 120;
     public int maxNpcCount = 30;
     public int minNpcCount = 25;
+    public float npcDimAlpha = 0.3f;
 
     [Header("SKill")] public float p1SecondaryCd = 26f;
     public float p1SecondaryDurationTime = 1f;

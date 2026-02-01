@@ -97,4 +97,24 @@ public class NPCManager : BaseMono
         _player1.ResetData();
         _player2.ResetData();
     }
+
+    public void SetNpcDim(bool isDim)
+    {
+        var alpha = isDim ? _gameSetting.npcDimAlpha : 1f;
+        foreach (var npc in _npcPool)
+        {
+            if (npc is null || !npc.gameObject.activeSelf)
+            {
+                continue;
+            }
+
+            var spriteRenderers = npc.GetComponentsInChildren<SpriteRenderer>(true);
+            foreach (var sr in spriteRenderers)
+            {
+                var color = sr.color;
+                color.a = alpha;
+                sr.color = color;
+            }
+        }
+    }
 }

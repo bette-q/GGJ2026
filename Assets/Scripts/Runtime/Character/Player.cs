@@ -150,7 +150,9 @@ public class Player : BaseMono
         _isCaught = true;
         _canMove = false;
         _mask.MoveRole(true);
+        _npcManager.SetNpcDim(true);
         yield return new WaitForSeconds(_gameSetting.catchWaitTime);
+        _npcManager.SetNpcDim(false);
         _beCaughtCoroutine = null;
         SetGameEnd();
     }
