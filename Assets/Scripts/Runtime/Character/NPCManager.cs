@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class NPCManager : BaseMono
 {
+    private static readonly int MainColor = Shader.PropertyToID("_MainColor");
     private Bounds _bounds;
     private Transform _npcRoot;
     private List<NPC> _npcPool = new();
@@ -112,19 +113,21 @@ public class NPCManager : BaseMono
     {
         var tint = isDim ? _gameSetting.npcDimAlpha : 1f;
         var color = new Color(tint, tint, tint, 1f);
+    
         foreach (var npc in _npcPool)
         {
             if (npc is null || !npc.gameObject.activeSelf)
             {
                 continue;
             }
-
-            var spriteRenderers = npc.GetComponentsInChildren<SpriteRenderer>(true);
-            foreach (var sr in spriteRenderers)
+            var renderers = npc.GetComponentsInChildren<MeshRenderer>(true);
+            foreach (var mr in renderers)
             {
-                sr.color = color;
+                mr.material.color = color;
+                mr.material.SetColor(MainColor, color);
             }
         }
     }
+
 }
 

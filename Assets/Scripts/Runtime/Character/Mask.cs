@@ -75,11 +75,11 @@ public class Mask : BaseMono
         SetMask(type);
     }
 
-    void SetImage(MeshRenderer meshRenderer, PlayerMaskType maskType, bool isLeft)
+    private void SetImage(MeshRenderer meshRenderer, PlayerMaskType maskType, bool isLeft)
     {
         var mpb = new MaterialPropertyBlock();
         meshRenderer.GetPropertyBlock(mpb);
-        var newTexture = Resources.Load<Texture2D>(_curMaskType.GetMaskName(isLeft));
+        var newTexture = Resources.Load<Texture2D>(maskType.GetMaskName(isLeft));
         mpb.SetTexture(MainTex, newTexture);
         meshRenderer.SetPropertyBlock(mpb);
     }
